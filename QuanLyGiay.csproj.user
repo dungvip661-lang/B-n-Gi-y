@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup />
+  <ItemGroup>
+    <Compile Update="FormDangNhap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FormMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GUI\AddAndUpdate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GUI\PhieuNhap\PhieuNhapF.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GUI\PhieuNhap\PhieuNhapSoLuong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GUI\PhieuNhap\SanPhamF.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GUI\PhieuXuat\KhachHangF.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GUI\PhieuXuat\PhieuXuatF.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GUI\PhieuXuat\SoLuong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GUI\QuanLyNCC.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GUI\QuanLyNhanVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GUI\QuanLySanPham.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GUI\QuenMatKhauF.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GUI\ThongKe.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>
