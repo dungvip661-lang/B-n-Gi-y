@@ -88,22 +88,18 @@ namespace QuanLyGiay.GUI
 
             var displayData = data.Select(nv => new
             {
-                // Cột 1: Giá trị (Số đơn hoặc Tiền)
-                GiaTri = loaiLoc == "DonHang" ? nv.SoDonThanhToan.ToString() : nv.TongDoanhThu.ToString("N0") + " đ",
-                // Cột 2: Họ tên
+                // Hiển thị SoDonTiepNhan khi lọc theo DonHang
+                GiaTri = loaiLoc == "DonHang" ? nv.SoDonTiepNhan.ToString() : nv.TongDoanhThu.ToString("N0") + " đ",
                 HoTen = nv.TenDangNhap,
-                // Cột 3: Thời gian
                 ThoiGian = khoangThoiGian
             }).ToList();
 
             dataGridView1.DataSource = displayData;
 
-            // Đặt lại tên cột cho dataGridView1
             dataGridView1.Columns["GiaTri"].HeaderText = loaiLoc == "DonHang" ? "Số Đơn" : "Doanh Thu";
             dataGridView1.Columns["HoTen"].HeaderText = "Nhân Viên";
             dataGridView1.Columns["ThoiGian"].HeaderText = "Thời Gian";
 
-            // Căn lề cho đẹp
             dataGridView1.Columns["GiaTri"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridView1.Columns["ThoiGian"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
         }
@@ -267,7 +263,6 @@ namespace QuanLyGiay.GUI
         }
         private void btnThongKe_Click(object sender, EventArgs e)
         {
-            // 1. Lấy dữ liệu ngày từ giao diện
             DateTime tuNgayDT = dtpTuNgay.Value.Date;
             DateTime denNgayDT = dtpDenNgay.Value.Date;
 
@@ -280,7 +275,6 @@ namespace QuanLyGiay.GUI
             DateOnly start = DateOnly.FromDateTime(tuNgayDT);
             DateOnly end = DateOnly.FromDateTime(denNgayDT);
 
-            // KHAI BÁO BIẾN Ở ĐÂY ĐỂ DÙNG ĐƯỢC CHO CẢ HÀM
             decimal doanhThu = 0;
 
             using (var db = new QuanLyKhoHangGiayContext())
@@ -294,7 +288,6 @@ namespace QuanLyGiay.GUI
 
                 var maPhieuList = phieuXuatTrongKhoang.Select(p => p.MaPhieuXuat).ToList();
 
-                // Gán giá trị vào biến đã khai báo bên trên
                 doanhThu = db.PhieuXuatChiTiets
                     .Where(ct => maPhieuList.Contains(ct.MaPhieuXuat))
                     .Sum(ct => (decimal?)ct.SoLuong * ct.GiaBan) ?? 0;
@@ -311,45 +304,62 @@ namespace QuanLyGiay.GUI
         };
                 DinhDangLuoiDoanhThu();
 
+                // 1. Cập nhật bảng tổng hợp lớn
                 var danhSachTong = LayDanhSachThongKeNhanVien(tuNgayDT, denNgayDT, true);
                 HienThiDuLieu(danhSachTong);
 
+                // 2. Cập nhật bảng nhỏ theo bộ lọc
                 var danhSachTheoNgay = LayDanhSachThongKeNhanVien(tuNgayDT, denNgayDT, false);
                 string loaiLoc = cmbBoLocNhanVien.SelectedIndex == 1 ? "DoanhThu" : "DonHang";
 
                 if (loaiLoc == "DonHang")
-                    danhSachTheoNgay = danhSachTheoNgay.OrderByDescending(x => x.SoDonThanhToan).ToList();
+                    danhSachTheoNgay = danhSachTheoNgay.OrderByDescending(x => x.SoDonTiepNhan).ToList(); // SỬA TẠI ĐÂY
                 else
                     danhSachTheoNgay = danhSachTheoNgay.OrderByDescending(x => x.TongDoanhThu).ToList();
 
                 HienThiLenLuoiNhanVien(danhSachTheoNgay, loaiLoc);
             }
 
-            // Bây giờ dòng này sẽ không còn lỗi nữa
             lblTongDoanhThu.Text = doanhThu.ToString("N0") + " đ";
         }
+
+        private void btnThongKeNhanh_Click(object sender, EventArgs e)
+        {
+            var danhSach = LayDanhSachThongKeNhanVien(dtpTuNgay.Value, dtpDenNgay.Value, false);
+
+            if (cmbBoLocNhanVien.SelectedItem == null) return;
+            string luaChon = cmbBoLocNhanVien.SelectedItem.ToString();
+
+            if (luaChon == "Nhân viên có đơn nhiều nhất")
+            {
+                var sorted = danhSach.OrderByDescending(x => x.SoDonTiepNhan).ToList(); // SỬA TẠI ĐÂY
+                HienThiLenLuoiNhanVien(sorted, "DonHang");
+            }
+            else if (luaChon == "Nhân viên có doanh thu cao nhất")
+            {
+                var sorted = danhSach.OrderByDescending(x => x.TongDoanhThu).ToList();
+                HienThiLenLuoiNhanVien(sorted, "DoanhThu");
+            }
+        }
         private void cmbBoLocNhanVien_SelectedIndexChanged(object sender, EventArgs e)
-{
-    // SỬA TẠI ĐÂY: Truyền tham số ngày vào hàm
-    var danhSach = LayDanhSachThongKeNhanVien(dtpTuNgay.Value, dtpDenNgay.Value);
+        {
+            var danhSach = LayDanhSachThongKeNhanVien(dtpTuNgay.Value, dtpDenNgay.Value, false);
 
-    if (cmbBoLocNhanVien.SelectedItem == null) return;
-    string luaChon = cmbBoLocNhanVien.SelectedItem.ToString();
+            if (cmbBoLocNhanVien.SelectedItem == null) return;
+            string luaChon = cmbBoLocNhanVien.SelectedItem.ToString();
 
-    if (luaChon == "Nhân viên có đơn nhiều nhất")
-    {
-        // Sắp xếp theo số đơn tiếp nhận giảm dần và hiển thị lên dataGridView1
-        var all = danhSach.OrderByDescending(x => x.SoDonTiepNhan).ToList();
-        HienThiLenLuoiNhanVien(all, "DonHang"); // Dùng hàm hiển thị lên dataGridView1 cho đồng bộ
-    }
-    else if (luaChon == "Nhân viên có doanh thu cao nhất")
-    {
-        // Sắp xếp theo doanh thu giảm dần và hiển thị lên dataGridView1
-        var all = danhSach.OrderByDescending(x => x.TongDoanhThu).ToList();
-        HienThiLenLuoiNhanVien(all, "DoanhThu");
-    }
-}
-
+            if (luaChon == "Nhân viên có đơn nhiều nhất")
+            {
+                // Sắp xếp theo TỔNG SỐ ĐƠN TIẾP NHẬN giảm dần
+                var sorted = danhSach.OrderByDescending(x => x.SoDonTiepNhan).ToList();
+                HienThiLenLuoiNhanVien(sorted, "DonHang");
+            }
+            else if (luaChon == "Nhân viên có doanh thu cao nhất")
+            {
+                var sorted = danhSach.OrderByDescending(x => x.TongDoanhThu).ToList();
+                HienThiLenLuoiNhanVien(sorted, "DoanhThu");
+            }
+        }
         private void lblTongPhieuXuat_Click(object sender, EventArgs e)
         {
 
@@ -368,26 +378,6 @@ namespace QuanLyGiay.GUI
         private void label3_Click_1(object sender, EventArgs e)
         {
 
-        }
-        private void btnThongKeNhanh_Click(object sender, EventArgs e)
-        {
-            // 1. Lấy dữ liệu thô từ DB theo ngày trên giao diện
-            var danhSach = LayDanhSachThongKeNhanVien(dtpTuNgay.Value, dtpDenNgay.Value);
-
-            if (cmbBoLocNhanVien.SelectedItem == null) return;
-            string luaChon = cmbBoLocNhanVien.SelectedItem.ToString();
-
-            // 2. Sắp xếp và CHỈ hiển thị lên dataGridView1
-            if (luaChon == "Nhân viên có đơn nhiều nhất")
-            {
-                var sorted = danhSach.OrderByDescending(x => x.SoDonThanhToan).ToList();
-                HienThiLenLuoiNhanVien(sorted, "DonHang");
-            }
-            else if (luaChon == "Nhân viên có doanh thu cao nhất")
-            {
-                var sorted = danhSach.OrderByDescending(x => x.TongDoanhThu).ToList();
-                HienThiLenLuoiNhanVien(sorted, "DoanhThu");
-            }
         }
         //private void ThucHienThongKeDoanhThuChung()
         //{

@@ -80,11 +80,13 @@ namespace QuanLyGiay.Helpers
             bool isMapped = ColorMap.TryGetValue(b.BackColor.ToArgb(), out newColor);
             bool isDefaultBg = b.BackColor.ToArgb() == SystemColors.Control.ToArgb() || b.UseVisualStyleBackColor;
 
+            // Căn chỉnh Icon và Chữ nằm sát nhau ở giữa Button
             if (b.Image != null)
             {
-                b.ImageAlign = ContentAlignment.MiddleLeft;
+                b.ImageAlign = ContentAlignment.MiddleCenter;
+                b.TextAlign = ContentAlignment.MiddleCenter;
                 b.TextImageRelation = TextImageRelation.ImageBeforeText;
-                b.Padding = new Padding(12, 0, 0, 0);
+                b.Padding = new Padding(0); // Xóa Padding cứng cũ
             }
 
             if (isMapped)

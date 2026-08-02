@@ -121,6 +121,21 @@ namespace QuanLyGiay.Migrations
                         {
                             MaChucVu = 1,
                             TenChucVu = "Quản trị viên"
+                        },
+                        new
+                        {
+                            MaChucVu = 2,
+                            TenChucVu = "Quản lý kho"
+                        },
+                        new
+                        {
+                            MaChucVu = 3,
+                            TenChucVu = "Nhân viên kiểm kho"
+                        },
+                        new
+                        {
+                            MaChucVu = 4,
+                            TenChucVu = "Nhân viên bán hàng"
                         });
                 });
 

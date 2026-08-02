@@ -293,7 +293,7 @@
             button4.TabIndex = 17;
             button4.Text = "Thêm nhân viên";
             button4.UseVisualStyleBackColor = false;
-            button4.Click += button4_Click;
+            button4.Click += ThemNhanVien_Click;
             // 
             // label7
             // 
@@ -390,11 +390,11 @@
             // 
             tabTK.Controls.Add(groupBox2);
             tabTK.Controls.Add(groupBox1);
-            tabTK.Location = new Point(4, 28);
+            tabTK.Location = new Point(4, 24);
             tabTK.Margin = new Padding(4, 3, 4, 3);
             tabTK.Name = "tabTK";
             tabTK.Padding = new Padding(4, 3, 4, 3);
-            tabTK.Size = new Size(1459, 863);
+            tabTK.Size = new Size(1459, 867);
             tabTK.TabIndex = 1;
             tabTK.Text = "Tài khoản nhân viên ";
             tabTK.UseVisualStyleBackColor = true;
@@ -408,7 +408,7 @@
             groupBox2.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             groupBox2.Location = new Point(4, 510);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(1451, 350);
+            groupBox2.Size = new Size(1451, 354);
             groupBox2.TabIndex = 4;
             groupBox2.TabStop = false;
             groupBox2.Text = "Danh sách tài khoản";
@@ -438,7 +438,7 @@
             dtgDanhSach.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dtgDanhSach.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dtgDanhSach.Dock = DockStyle.Bottom;
-            dtgDanhSach.Location = new Point(3, 80);
+            dtgDanhSach.Location = new Point(3, 84);
             dtgDanhSach.MultiSelect = false;
             dtgDanhSach.Name = "dtgDanhSach";
             dtgDanhSach.ReadOnly = true;

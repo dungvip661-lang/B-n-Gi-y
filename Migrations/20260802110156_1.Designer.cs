@@ -12,8 +12,8 @@ using QuanLyGiay.Models;
 namespace QuanLyGiay.Migrations
 {
     [DbContext(typeof(QuanLyKhoHangGiayContext))]
-    [Migration("20260714085901_2")]
-    partial class _2
+    [Migration("20260802110156_1")]
+    partial class _1
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -124,6 +124,21 @@ namespace QuanLyGiay.Migrations
                         {
                             MaChucVu = 1,
                             TenChucVu = "Quản trị viên"
+                        },
+                        new
+                        {
+                            MaChucVu = 2,
+                            TenChucVu = "Quản lý kho"
+                        },
+                        new
+                        {
+                            MaChucVu = 3,
+                            TenChucVu = "Nhân viên kiểm kho"
+                        },
+                        new
+                        {
+                            MaChucVu = 4,
+                            TenChucVu = "Nhân viên bán hàng"
                         });
                 });
 

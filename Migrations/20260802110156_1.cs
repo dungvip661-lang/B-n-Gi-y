@@ -3,10 +3,12 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
+#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
+
 namespace QuanLyGiay.Migrations
 {
     /// <inheritdoc />
-    public partial class _2 : Migration
+    public partial class _1 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -302,7 +304,13 @@ namespace QuanLyGiay.Migrations
             migrationBuilder.InsertData(
                 table: "ChucVu",
                 columns: new[] { "MaChucVu", "TenChucVu" },
-                values: new object[] { 1, "Quản trị viên" });
+                values: new object[,]
+                {
+                    { 1, "Quản trị viên" },
+                    { 2, "Quản lý kho" },
+                    { 3, "Nhân viên kiểm kho" },
+                    { 4, "Nhân viên bán hàng" }
+                });
 
             migrationBuilder.InsertData(
                 table: "NhanVien",

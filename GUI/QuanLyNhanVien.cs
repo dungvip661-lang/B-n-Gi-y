@@ -74,7 +74,7 @@ namespace QuanLyGiay.GUI
         {
             try
             {
-                // 1. Kiểm tra Validate dữ liệu đầu vào
+                // 1. Validate dữ liệu đầu vào
                 if (string.IsNullOrWhiteSpace(txbHoTen.Text))
                 {
                     MessageBox.Show("Vui lòng nhập họ tên nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -95,7 +95,7 @@ namespace QuanLyGiay.GUI
                     return;
                 }
 
-                // 2. Kiểm tra trùng lặp (SĐT và Email không được trùng trong DB)
+                // 2. Kiểm tra trùng lặp
                 if (nvBll.Exists(x => x.SoDienThoai == sdt))
                 {
                     MessageBox.Show("Số điện thoại này đã thuộc về nhân viên khác!");
@@ -109,61 +109,66 @@ namespace QuanLyGiay.GUI
                 }
 
                 // 3. Khởi tạo và gán dữ liệu Nhân viên
-                NhanVien nv = new NhanVien();
-                nv.HoTen = txbHoTen.Text.Trim();
-                nv.SoDienThoai = sdt;
-                nv.Email = email;
-                nv.MaChucVu = Convert.ToInt32(cbVaiTro.SelectedValue);
+                NhanVien nv = new NhanVien
+                {
+                    HoTen = txbHoTen.Text.Trim(),
+                    SoDienThoai = sdt,
+                    Email = email,
+                    MaChucVu = Convert.ToInt32(cbVaiTro.SelectedValue)
+                };
 
-                // 4. THỰC THI LƯU NHÂN VIÊN (Quan trọng: Lưu trước để sinh ra ID)
+                // 4. Lưu Nhân viên vào Database
                 nvBll.Add(nv);
 
-                // 5. TỰ ĐỘNG TẠO TÀI KHOẢN (Sử dụng nv.Id vừa được SQL cấp)
+                // 5. Tự động cấp Tài khoản (Sử dụng nv.Id vừa sinh ra)
+                string tenDN = email.Split('@')[0];
                 try
                 {
-                    TaiKhoanNhanVien tk = new TaiKhoanNhanVien();
-                    tk.NhanVienId = nv.Id; // Kết nối trực tiếp với nhân viên vừa tạo
-
-                    // Tên đăng nhập mặc định là phần trước chữ @ của Email
-                    string tenDN = email.Split('@')[0];
-
-                    // Kiểm tra nếu tên đăng nhập này đã tồn tại trong bảng tài khoản chưa
-                    if (tkBll.Exists(x => x.TenDangNhap == tenDN))
+                    TaiKhoanNhanVien tk = new TaiKhoanNhanVien
                     {
-                        // Nếu trùng username thì thêm đuôi ID để phân biệt
-                        tk.TenDangNhap = tenDN + nv.Id.ToString();
-                    }
-                    else
-                    {
-                        tk.TenDangNhap = tenDN;
-                    }
-
-                    tk.MatKhau = "123"; // Mật khẩu mặc định
-                    tk.TrangThai = "1";
+                        NhanVienId = nv.Id,
+                        TenDangNhap = tkBll.Exists(x => x.TenDangNhap == tenDN) ? tenDN + nv.Id : tenDN,
+                        MatKhau = "123",
+                        // Đồng bộ kiểu chuỗi trạng thái với toàn bộ dự án
+                        TrangThai = "Đang Hoạt Động"
+                    };
 
                     tkBll.Add(tk);
                 }
                 catch (Exception exTk)
                 {
-                    MessageBox.Show("Lỗi tự động cấp tài khoản: " + exTk.Message, "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    string errorTk = exTk.InnerException?.InnerException?.Message
+                                     ?? exTk.InnerException?.Message
+                                     ?? exTk.Message;
+                    MessageBox.Show("Thêm nhân viên thành công nhưng lỗi khi tự tạo tài khoản: " + errorTk,
+                                    "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
 
-                // 6. Cập nhật lại toàn bộ giao diện và dữ liệu
-                LoadDsNv();     // Cập nhật bảng nhân viên
-                LoadDsTk();     // Cập nhật bảng tài khoản
+                // 6. Cập nhật giao diện
+                LoadDsNv();
+                LoadDsTk();
 
-                // Nếu bạn có hàm nạp lại ComboBox chọn nhân viên ở Tab tài khoản thì gọi ở đây:
-                // LoadComboBoxTenNhanVien(); 
+                // Xóa trắng các ô thông tin cá nhân ngoại trừ ô Mã
+                txbHoTen.Clear();
+                txbSDT.Clear();
+                txbEmail.Clear();
 
-                clear(); // Xóa trắng các ô nhập sau khi thêm thành công
+                // 👉 GÁN MÃ NHÂN VIÊN VỪA TẠO VÀO TEXTBOX
+                txbMa.Text = nv.Id.ToString();
 
                 MessageBox.Show($"Thêm thành công nhân viên: {nv.HoTen}\n" +
-                                $"Tài khoản mặc định: {email.Split('@')[0]}\n" +
+                                $"Mã Nhân Viên: {nv.Id}\n" +
+                                $"Tài khoản mặc định: {tenDN}\n" +
                                 $"Mật khẩu: 123", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Lỗi hệ thống: {ex.Message}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                // Bóc tách chi tiết câu lệnh SQL bị từ chối
+                string errorDetail = ex.InnerException?.InnerException?.Message
+                                     ?? ex.InnerException?.Message
+                                     ?? ex.Message;
+
+                MessageBox.Show($"Lỗi hệ thống/Database: {errorDetail}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -398,26 +403,27 @@ namespace QuanLyGiay.GUI
         }
         private void LoadComboBoxVaiTro()
         {
-            // 1. Tạo một danh sách chứa cả Tên hiển thị và Giá trị ID tương ứng với DB
-            var danhSachVaiTro = new List<object>
+            // Sử dụng trực tiếp Class ChucVu trong Models
+            var danhSachVaiTro = new List<ChucVu>
     {
-        new { Ten = "Quản lý kho", Ma = 2 }, // Thay số 1, 2, 3 bằng ID thực tế trong bảng ChucVu của bạn
-        new { Ten = "Nhân viên kiểm kho", Ma = 3 },
-        new { Ten = "Nhân viên bán hàng", Ma = 4 }
+        new ChucVu { TenChucVu = "Quản lý kho", MaChucVu = 2 },
+        new ChucVu { TenChucVu = "Nhân viên kiểm kho", MaChucVu = 3 },
+        new ChucVu { TenChucVu = "Nhân viên bán hàng", MaChucVu = 4 }
     };
 
-            // 2. Nếu là Admin thì thêm quyền Quản trị viên
+            // Nếu là Quản trị viên thì thêm quyền Quản trị viên (MaChucVu = 1)
             if (Program.ChucVuDangNhap == "Quản trị viên")
             {
-                danhSachVaiTro.Add(new { Ten = "Quản trị viên", Ma = 1 });
+                danhSachVaiTro.Insert(0, new ChucVu { TenChucVu = "Quản trị viên", MaChucVu = 1 });
             }
 
-            // 3. Đổ dữ liệu vào ComboBox
+            // Đổ dữ liệu vào ComboBox
             cbVaiTro.DataSource = danhSachVaiTro;
-            cbVaiTro.DisplayMember = "Ten"; // Hiển thị chữ cho người dùng chọn
-            cbVaiTro.ValueMember = "Ma";    // Giá trị ID dùng để lưu vào Database
+            cbVaiTro.DisplayMember = "TenChucVu"; // Thuộc tính hiển thị
+            cbVaiTro.ValueMember = "MaChucVu";    // Thuộc tính lấy giá trị ID
 
-            if (cbVaiTro.Items.Count > 0) cbVaiTro.SelectedIndex = 0;
+            if (cbVaiTro.Items.Count > 0)
+                cbVaiTro.SelectedIndex = 0;
         }
         private void PhanQuyenGiaoDien()
         {
@@ -481,7 +487,7 @@ namespace QuanLyGiay.GUI
             }
         }
 
-        private void button4_Click(object sender, EventArgs e)
+        private void ThemNhanVien_Click(object sender, EventArgs e)
         {
             // Ẩn các nút chính
             button4.Visible = false;
@@ -493,14 +499,17 @@ namespace QuanLyGiay.GUI
             btnLuuThem.Visible = true;
             btnHuyLuu.Visible = true;
 
-            clear(); // Xóa trắng các ô để nhập mới
+            clear(); // Xóa trắng các ô nhập[cite: 2]
 
-            // Mở khóa các ô nhập liệu
+            // 👉 HIỂN THỊ SẴN MÃ NHÂN VIÊN TIẾP THEO
+            HienThiMaNvTiepTheo();
+
+            // Mở khóa các ô nhập liệu[cite: 2]
             txbHoTen.ReadOnly = false;
             txbSDT.ReadOnly = false;
             txbEmail.ReadOnly = false;
 
-            // MỞ KHÓA VAI TRÒ ĐỂ CHỌN
+            // MỞ KHÓA VAI TRÒ ĐỂ CHỌN[cite: 2]
             cbVaiTro.Enabled = true;
 
             allowCellClick1 = false;
@@ -764,17 +773,20 @@ namespace QuanLyGiay.GUI
             {
                 if (e.RowIndex >= 0)
                 {
-                    txbMaTk.Text = dtgDanhSach.Rows[e.RowIndex].Cells["id"].Value.ToString();
-                    txbTenNv.Text = dtgDanhSach.Rows[e.RowIndex].Cells["NhanVienId"].Value.ToString();
-                    txbTenDangNhap.Text = dtgDanhSach.Rows[e.RowIndex].Cells["TenDangNhap"].Value.ToString();
-                    txbMk1.Text = dtgDanhSach.Rows[e.RowIndex].Cells["MatKhau"].Value.ToString();
-                    string trangThai = dtgDanhSach.Rows[e.RowIndex].Cells["TrangThai"].Value.ToString();
+                    var row = dtgDanhSach.Rows[e.RowIndex];
+                    txbMaTk.Text = row.Cells["id"].Value?.ToString() ?? "";
+                    txbTenNv.Text = row.Cells["NhanVienId"].Value?.ToString() ?? "";
+                    txbTenDangNhap.Text = row.Cells["TenDangNhap"].Value?.ToString() ?? "";
+                    txbMk1.Text = row.Cells["MatKhau"].Value?.ToString() ?? "";
 
-                    if (trangThai == "Đang Hoạt Động")
+                    string trangThai = row.Cells["TrangThai"].Value?.ToString() ?? "";
+
+                    // So sánh không phân biệt hoa thường để tránh lỗi logic
+                    if (trangThai.Equals("Đang hoạt động", StringComparison.OrdinalIgnoreCase))
                     {
                         rbHD.Checked = true;
                     }
-                    else if (trangThai == "Ngừng Hoạt Động")
+                    else
                     {
                         rbNgung.Checked = true;
                     }
@@ -782,7 +794,7 @@ namespace QuanLyGiay.GUI
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Lỗi " + ex.Message);
+                MessageBox.Show($"Lỗi: " + ex.Message);
             }
         }
         private bool allowCellClick2 = true;
@@ -942,6 +954,26 @@ namespace QuanLyGiay.GUI
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
+        }
+        private void HienThiMaNvTiepTheo()
+        {
+            try
+            {
+                // Lấy danh sách nhân viên hiện có
+                var dsnv = nvBll.GetAll();
+
+                // Nếu chưa có nhân viên nào thì mã đầu tiên là 1, ngược lại lấy Id lớn nhất + 1
+                int maxId = dsnv.Any() ? dsnv.Max(x => x.Id) : 0;
+                int maMoi = maxId + 1;
+
+                // Hiển thị mã lên TextBox và khóa không cho chỉnh sửa tay
+                txbMa.Text = maMoi.ToString();
+                txbMa.ReadOnly = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi tự động sinh mã nhân viên: " + ex.Message);
+            }
         }
     }
 }

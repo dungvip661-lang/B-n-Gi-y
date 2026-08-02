@@ -210,3 +210,4 @@ G:\Du-An-Giay\obj\Debug\net9.0-windows\refint\QuanLyGiay.dll
 G:\Du-An-Giay\obj\Debug\net9.0-windows\QuanLyGiay.pdb
 G:\Du-An-Giay\obj\Debug\net9.0-windows\QuanLyGiay.genruntimeconfig.cache
 G:\Du-An-Giay\obj\Debug\net9.0-windows\ref\QuanLyGiay.dll
+G:\Du-An-Giay\obj\Debug\net9.0-windows\QuanLyGiay.sourcelink.json
