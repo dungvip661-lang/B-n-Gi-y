@@ -12,7 +12,7 @@ using QuanLyGiay.Models;
 namespace QuanLyGiay.Migrations
 {
     [DbContext(typeof(QuanLyKhoHangGiayContext))]
-    [Migration("20260802110156_1")]
+    [Migration("20260802143708_1")]
     partial class _1
     {
         /// <inheritdoc />

@@ -479,7 +479,7 @@ namespace QuanLyGiay.Migrations
                         .ValueGeneratedOnAdd()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)")
-                        .HasDefaultValue("Hoạt động");
+                        .HasDefaultValue("Đang Hoạt động");
 
                     b.HasKey("Id")
                         .HasName("PK__TaiKhoan__3214EC07A1B421AE");
@@ -499,7 +499,7 @@ namespace QuanLyGiay.Migrations
                             MatKhau = "123",
                             NhanVienId = 1,
                             TenDangNhap = "admin",
-                            TrangThai = "Hoạt động"
+                            TrangThai = "Đang Hoạt động"
                         });
                 });
 

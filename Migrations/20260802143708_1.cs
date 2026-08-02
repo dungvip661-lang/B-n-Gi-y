@@ -320,7 +320,7 @@ namespace QuanLyGiay.Migrations
             migrationBuilder.InsertData(
                 table: "TaiKhoanNhanVien",
                 columns: new[] { "Id", "MatKhau", "NhanVienId", "TenDangNhap", "TrangThai" },
-                values: new object[] { 1, "123", 1, "admin", "Hoạt động" });
+                values: new object[] { 1, "123", 1, "admin", "Đang Hoạt động" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_ChiTietPhieuNhap_MaCTSP",

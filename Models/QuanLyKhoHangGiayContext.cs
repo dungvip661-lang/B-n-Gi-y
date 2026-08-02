@@ -278,7 +278,7 @@ public partial class QuanLyKhoHangGiayContext : DbContext
             entity.Property(e => e.TenDangNhap).HasMaxLength(100);
             entity.Property(e => e.TrangThai)
                 .HasMaxLength(50)
-                .HasDefaultValue("Hoạt động");
+                .HasDefaultValue("Đang Hoạt động");
 
             entity.HasOne(d => d.NhanVien).WithOne(p => p.TaiKhoanNhanVien)
                 .HasForeignKey<TaiKhoanNhanVien>(d => d.NhanVienId)
