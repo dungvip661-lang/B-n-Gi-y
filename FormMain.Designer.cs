@@ -78,7 +78,7 @@
             btnDangXuat.TabIndex = 23;
             btnDangXuat.Text = "Đăng xuất";
             btnDangXuat.UseVisualStyleBackColor = true;
-            btnDangXuat.Click += btnDangXuat_Click;
+            btnDangXuat.Click += NutDangXuatNhan;
             // 
             // btnXuatHang
             // 
@@ -98,7 +98,7 @@
             btnXuatHang.TabIndex = 20;
             btnXuatHang.Text = "Xuất hàng";
             btnXuatHang.UseVisualStyleBackColor = true;
-            btnXuatHang.Click += btnHoaDon_Click;
+            btnXuatHang.Click += NutHoaDonNhan;
             // 
             // btnNhapHang
             // 
@@ -118,7 +118,7 @@
             btnNhapHang.TabIndex = 19;
             btnNhapHang.Text = " Nhập hàng";
             btnNhapHang.UseVisualStyleBackColor = true;
-            btnNhapHang.Click += btnNhapHang_Click;
+            btnNhapHang.Click += NutNhapHangNhan;
             // 
             // btnNCC
             // 
@@ -138,7 +138,7 @@
             btnNCC.TabIndex = 18;
             btnNCC.Text = "  Nhà cung cấp";
             btnNCC.UseVisualStyleBackColor = true;
-            btnNCC.Click += btnNCC_Click_1;
+            btnNCC.Click += NutNhaCungCapNhan;
             // 
             // btnNV
             // 
@@ -158,7 +158,7 @@
             btnNV.TabIndex = 17;
             btnNV.Text = "Nhân viên";
             btnNV.UseVisualStyleBackColor = true;
-            btnNV.Click += btnNV_Click;
+            btnNV.Click += NutNhanVienNhan;
             // 
             // btnSanPham
             // 
@@ -178,7 +178,7 @@
             btnSanPham.TabIndex = 16;
             btnSanPham.Text = "Sản phẩm";
             btnSanPham.UseVisualStyleBackColor = true;
-            btnSanPham.Click += btnSP_Click;
+            btnSanPham.Click += NutSanPhamNhan;
             // 
             // btnThongKe
             // 
@@ -198,7 +198,7 @@
             btnThongKe.TabIndex = 15;
             btnThongKe.Text = "Thống kê";
             btnThongKe.UseVisualStyleBackColor = true;
-            btnThongKe.Click += btnThongKe_Click;
+            btnThongKe.Click += NutThongKeNhan;
             // 
             // pictureBoxLogo
             // 
@@ -223,7 +223,7 @@
             panelMain.Name = "panelMain";
             panelMain.Size = new Size(812, 708);
             panelMain.TabIndex = 1;
-            panelMain.Paint += panelMain_Paint;
+            panelMain.Paint += PanelChinhVe;
             // 
             // FormMain
             // 
@@ -239,7 +239,7 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Phần mềm Quản Lý Kho Hàng Giày";
             WindowState = FormWindowState.Maximized;
-            Load += FormMain_Load;
+            Load += FormChinhTaiLai;
             panelSidebar.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBoxLogo).EndInit();
             ResumeLayout(false);

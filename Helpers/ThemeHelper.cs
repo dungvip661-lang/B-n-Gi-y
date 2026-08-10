@@ -86,7 +86,7 @@ namespace QuanLyGiay.Helpers
                 b.ImageAlign = ContentAlignment.MiddleCenter;
                 b.TextAlign = ContentAlignment.MiddleCenter;
                 b.TextImageRelation = TextImageRelation.ImageBeforeText;
-                b.Padding = new Padding(0); // Xóa Padding cứng cũ
+                b.Padding = new Padding(0);
             }
 
             if (isMapped)
@@ -125,9 +125,12 @@ namespace QuanLyGiay.Helpers
             b.Cursor = Cursors.Hand;
             b.ForeColor = IsDark(newColor) ? Color.White : TextDark;
 
-            RoundCorners(b, Math.Min(16, Math.Min(b.Width, b.Height) / 3));
+            // Chỉ bo góc nhẹ (4px) nếu không phải là nút Xác nhận
+            if (b.Name != "btnXacNhan" && !b.Text.Contains("Xác nhận"))
+            {
+                RoundCorners(b, 4);
+            }
         }
-
         private static void StylePanel(Panel p)
         {
             if (p.BackColor.ToArgb() == Color.LightSteelBlue.ToArgb())

@@ -14,6 +14,7 @@ namespace QuanLyGiay
         [STAThread]
         static void Main()
         {
+            Application.SetHighDpiMode(HighDpiMode.SystemAware);
             ApplicationConfiguration.Initialize();
             Application.Run(new FormDangNhap());
         }

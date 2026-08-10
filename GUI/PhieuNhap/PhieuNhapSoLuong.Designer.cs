@@ -62,9 +62,9 @@
             btnXacNhan.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnXacNhan.Image = Properties.Resources.icons8_tick_302;
             btnXacNhan.ImageAlign = ContentAlignment.MiddleLeft;
-            btnXacNhan.Location = new Point(437, 103);
+            btnXacNhan.Location = new Point(425, 100);
             btnXacNhan.Name = "btnXacNhan";
-            btnXacNhan.Size = new Size(141, 35);
+            btnXacNhan.Size = new Size(153, 41);
             btnXacNhan.TabIndex = 2;
             btnXacNhan.Text = "Xác nhận";
             btnXacNhan.TextAlign = ContentAlignment.MiddleRight;
@@ -74,7 +74,7 @@
             // PhieuNhapSoLuong
             // 
             AcceptButton = btnXacNhan;
-            ClientSize = new Size(602, 150);
+            ClientSize = new Size(595, 153);
             Controls.Add(lblTitle);
             Controls.Add(txtSoLuong);
             Controls.Add(btnXacNhan);

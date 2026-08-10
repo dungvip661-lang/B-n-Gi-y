@@ -13,73 +13,69 @@ using QuanLyGiay.DAL;
 using QuanLyGiay.GUI;
 using QuanLyGiay.Models;
 
-
 namespace QuanLyGiay
 {
     public partial class FormDangNhap : Form
     {
-        GenericDAL<TaiKhoanNhanVien> taiKhoanBLL = new GenericDAL<TaiKhoanNhanVien>(new QuanLyKhoHangGiayContext());
-        GenericBLL<NhanVien> nhanVienBLL = new GenericBLL<NhanVien>();
+        GenericDAL<TaiKhoanNhanVien> taikhoanbll = new GenericDAL<TaiKhoanNhanVien>(new QuanLyKhoHangGiayContext());
+        GenericBLL<NhanVien> nhanvienbll = new GenericBLL<NhanVien>();
+
         public FormDangNhap()
         {
             InitializeComponent();
             ThemeHelper.Apply(this);
         }
-        private void lbQuenMatKhau_MouseEnter(object sender, EventArgs e)
-        {
 
+        private void LabeledQuenMatKhauDiChuotVao(object sender, EventArgs e)
+        {
             lbQuenMatKhau.BackColor = Color.LightBlue;
             lbQuenMatKhau.Cursor = Cursors.Hand;
         }
 
-        private void lbQuenMatKhau_MouseLeave(object sender, EventArgs e)
+        private void LabeledQuenMatKhauRoiChuotRa(object sender, EventArgs e)
         {
             lbQuenMatKhau.BackColor = Color.Transparent;
             lbQuenMatKhau.Cursor = Cursors.Default;
         }
-        private void btnDangNhap_Click(object sender, EventArgs e)
+
+        private void NutDangNhapNhan(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtUser.Text) || string.IsNullOrWhiteSpace(txtPass.Text))
             {
                 MessageBox.Show("Vui lòng nhập đầy đủ tài khoản và mật khẩu.", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
             try
             {
-                string tenTk = txtUser.Text;
-                string matKhau = txtPass.Text;
-                var taiKhoan = taiKhoanBLL.GetAllAccount(tk => tk.NhanVien, tk => tk.NhanVien.MaChucVuNavigation)
-                                           .FirstOrDefault(tk => tk.TenDangNhap == tenTk);
+                string tendangnhap = txtUser.Text;
+                string matkhau = txtPass.Text;
 
-                if (taiKhoan != null)
+                var taikhoan = taikhoanbll.GetAllAccount(tk => tk.NhanVien, tk => tk.NhanVien.MaChucVuNavigation)
+                                           .FirstOrDefault(tk => tk.TenDangNhap == tendangnhap);
+
+                if (taikhoan != null)
                 {
-                    if (taiKhoan.MatKhau.Equals(matKhau))
+                    if (taikhoan.MatKhau.Equals(matkhau))
                     {
-                        var nhanvien = taiKhoan.NhanVien;
-                        string hoTen = nhanvien?.HoTen ?? "Người dùng";
-                        string chucVu = nhanvien?.MaChucVuNavigation?.TenChucVu ?? "Không xác định";
+                        var nhanvien = taikhoan.NhanVien;
+                        string hoten = nhanvien?.HoTen ?? "Người dùng";
+                        string chucvu = nhanvien?.MaChucVuNavigation?.TenChucVu ?? "Không xác định";
+                        Program.ChucVuDangNhap = chucvu;
+                        Program.TenDangNhap = taikhoan.TenDangNhap;
+                        Program.MaNV = taikhoan.NhanVienId;
 
-                        // ==========================================================
-                        // ĐOẠN QUAN TRỌNG: GÁN GIÁ TRỊ ĐỂ HẾT LỖI VÀ PHÂN QUYỀN
-                        // ==========================================================
-                        Program.ChucVuDangNhap = chucVu;
-                        Program.TenDangNhap = taiKhoan.TenDangNhap;
-                        Program.MaNV = taiKhoan.NhanVienId;
-
-                        // Gán Mã chức vụ (ID: 1, 2, 3, 4) để bên Form Sản phẩm check quyền
-                        // Chỗ này bạn lấy MaChucVu từ bảng NhanVien
                         if (nhanvien != null)
                         {
                             Program.MaVaiTroDangNhap = nhanvien.MaChucVu ?? 0;
                         }
-                        // ==========================================================
 
-                        MessageBox.Show($"Xin chào {hoTen} ({chucVu})", "Đăng nhập thành công");
+                        MessageBox.Show($"Xin chào {hoten} ({chucvu})", "Đăng nhập thành công");
                         this.Hide();
 
-                        var formMain = new FormMain();
-                        formMain.NhanVien = nhanvien;
-                        formMain.ShowDialog();
+                        var formchinh = new FormMain();
+                        formchinh.NhanVien = nhanvien;
+                        formchinh.ShowDialog();
 
                         this.txtPass.Clear();
                         this.Show();
@@ -100,42 +96,42 @@ namespace QuanLyGiay
             }
         }
 
-        private void btnThoat_Click(object sender, EventArgs e)
+        private void NutThoatNhan(object sender, EventArgs e)
         {
-            DialogResult result = MessageBox.Show("Bạn có chắc chắn muốn thoát không?", "Xác nhận thoát", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DialogResult ketqua = MessageBox.Show("Bạn có chắc chắn muốn thoát không?", "Xác nhận thoát", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
-            if (result == DialogResult.Yes)
+            if (ketqua == DialogResult.Yes)
             {
                 Application.Exit();
             }
         }
-        private void HienThiMk_CheckedChanged(object sender, EventArgs e)
+
+        private void HopChonHienThiMatKhauThayDoi(object sender, EventArgs e)
         {
             txtPass.PasswordChar = HienThiMk.Checked ? '\0' : '*';
         }
-        private void lbQuenMatKhau_Click(object sender, EventArgs e)
+
+        private void LabeledQuenMatKhauNhan(object sender, EventArgs e)
         {
-            QuenMatKhauF quenMatKhauF = new QuenMatKhauF();
-            this.Hide(); // Ẩn form đăng nhập hiện tại
-            quenMatKhauF.ShowDialog();
-            this.Show(); // Hiển thị lại form đăng nhập sau khi đóng form quên mật khẩu
+            QuenMatKhauF quenmatkhauf = new QuenMatKhauF();
+            this.Hide();
+            quenmatkhauf.ShowDialog();
+            this.Show();
+        }
+
+        private void FormDangNhapTaiLai(object sender, EventArgs e)
+        {
+            this.ActiveControl = txtUser;
+        }
+
+        private void HinhAnhNhan(object sender, EventArgs e)
+        {
 
         }
 
-        private void FormDangNhap_Load(object sender, EventArgs e)
-        {
-            this.ActiveControl = txtUser; // Đặt focus vào ô nhập tài khoản khi form được tải
-        }
-
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtPass_TextChanged(object sender, EventArgs e)
+        private void VanBanMatKhauThayDoi(object sender, EventArgs e)
         {
 
         }
     }
 }
-

@@ -13,7 +13,7 @@ namespace QuanLyGiay.GUI.Nhập_hàng
         private GenericBLL<PhieuNhap> phieuNhapBLL;
         decimal _tongTien = 0;
         private int maPN = 0;
-        private int maCT = 0; // thêm biến toàn cục để lưu mã chi tiết sản phẩm
+        private int maCT = 0; 
         private string trangThaiThanhToan = "Chưa thanh toán";
         private NhanVien _nhanVien;
         public PhieuNhapF(NhanVien nhanVien)
@@ -40,18 +40,14 @@ namespace QuanLyGiay.GUI.Nhập_hàng
         {
             LoadPhieuNhap();
             LoadTrangThaiThanhToan();
-
-            // Kiểm tra vai trò ngay khi form load
             string vaiTro = _nhanVien.MaChucVuNavigation?.TenChucVu;
             if (vaiTro == "Nhân viên kiểm kho")
             {
-                // Ẩn nút thanh toán hoàn toàn
                 btnThanhToan.Visible = false;
                 btnThanhToan.Enabled = false;
             }
             else if (vaiTro == "Quản lý kho" || vaiTro == "Quản trị viên")
             {
-                // Cho phép hiển thị nút thanh toán
                 btnThanhToan.Visible = true;
                 btnThanhToan.Enabled = true;
             }
@@ -59,27 +55,19 @@ namespace QuanLyGiay.GUI.Nhập_hàng
 
         private void LoadPhieuNhap()
         {
-            // 1. Lấy tất cả phiếu nhập kèm thông tin nhân viên để kiểm tra quyền
             var list = phieuNhapBLL.GetAll(x => x.MaNvNavigation);
-
-            // 2. PHÂN QUYỀN: 
-            // Nếu không phải là Quản trị viên hoặc Quản lý kho, thì chỉ lọc phiếu của chính mình
             string chucVu = _nhanVien.MaChucVuNavigation?.TenChucVu;
 
             if (chucVu != "Quản trị viên" && chucVu != "Quản lý kho")
             {
                 list = list.Where(x => x.MaNv == _nhanVien.Id);
             }
-
-            // 3. Lọc theo trạng thái thanh toán từ ComboBox
             if (trangThaiThanhToan != "Tất cả")
             {
                 list = list.Where(x => x.TrangThaiThanhToan == trangThaiThanhToan);
             }
 
             dgvDanhSachPhieuNhap.Columns.Clear();
-
-            // 4. Hiển thị lên DataGridView
             dgvDanhSachPhieuNhap.DataSource = list.Select((px, index) => new
             {
                 STT = index + 1,
@@ -87,15 +75,12 @@ namespace QuanLyGiay.GUI.Nhập_hàng
                 TenNV = px.MaNvNavigation?.HoTen ?? "N/A",
                 NgayNhap = px.NgayNhap.ToString("dd/MM/yyyy"),
                 TrangThai = px.TrangThaiThanhToan
-            }).OrderByDescending(x => x.MaPN).ToList(); // Sắp xếp phiếu mới nhất lên đầu
-
-            // Thiết lập Header
+            }).OrderByDescending(x => x.MaPN).ToList(); 
             dgvDanhSachPhieuNhap.Columns["MaPN"].HeaderText = "Mã phiếu nhập";
             dgvDanhSachPhieuNhap.Columns["TenNV"].HeaderText = "Tên nhân viên";
             dgvDanhSachPhieuNhap.Columns["NgayNhap"].HeaderText = "Ngày nhập";
             dgvDanhSachPhieuNhap.Columns["TrangThai"].HeaderText = "Trạng thái";
 
-            // Tự động load chi tiết cho phiếu đầu tiên nếu có dữ liệu
             if (dgvDanhSachPhieuNhap.Rows.Count > 0)
             {
                 maPN = Convert.ToInt32(dgvDanhSachPhieuNhap.Rows[0].Cells["MaPN"].Value);
@@ -103,7 +88,7 @@ namespace QuanLyGiay.GUI.Nhập_hàng
             }
             else
             {
-                dgvGioHang.DataSource = null; // Xóa giỏ hàng nếu không có phiếu nào
+                dgvGioHang.DataSource = null;
             }
 
             foreach (DataGridViewColumn column in dgvDanhSachPhieuNhap.Columns)
@@ -113,76 +98,66 @@ namespace QuanLyGiay.GUI.Nhập_hàng
         }
         private void dgvGioHang_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            // Kiểm tra nếu không phải click vào header row
-            if (e.RowIndex < 0) return;
-            string columnName = "";
-            // Lấy dòng được click
+            if (e.RowIndex < 0 || e.RowIndex >= dgvGioHang.Rows.Count) return;
+
             try
             {
-                columnName = dgvGioHang.Columns[e.ColumnIndex].Name; // Lấy tên cột được click
+                var row = dgvGioHang.Rows[e.RowIndex];
+                if (dgvGioHang.Columns.Contains("MaCT") && row.Cells["MaCT"].Value != null)
+                {
+                    maCT = Convert.ToInt32(row.Cells["MaCT"].Value);
+                }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-
+                maCT = 0;
             }
-            maCT = Convert.ToInt32(dgvGioHang.Rows[e.RowIndex].Cells["MaCT"].Value);
         }
         private void dgvDanhSachPhieuNhap_CellClick(object sender, DataGridViewCellEventArgs e)
-{
-    // Kiểm tra nếu click vào tiêu đề cột thì bỏ qua
-    if (e.RowIndex < 0) return;
-
-    try
-    {
-        // 1. Lấy mã phiếu từ dòng được chọn
-        maPN = Convert.ToInt32(dgvDanhSachPhieuNhap.Rows[e.RowIndex].Cells["MaPN"].Value);
-        var phieu = phieuNhapBLL.GetById(maPN);
-        if (phieu == null) return;
-
-        // 2. LẤY VAI TRÒ CHÍNH XÁC
-        string vaiTro = _nhanVien.MaChucVuNavigation?.TenChucVu;
-
-        // Kiểm tra trạng thái phiếu
-        bool chuaThanhToan = (phieu.TrangThaiThanhToan == "Chưa thanh toán");
-
-        // Ẩn nút thanh toán mặc định
-        btnThanhToan.Visible = false;
-        btnThanhToan.Enabled = false;
-
-        // 3. LOGIC PHÂN QUYỀN VÀ ĐIỀU KHIỂN GIAO DIỆN
-        if (vaiTro == "Nhân viên kiểm kho")
         {
-            // Nhân viên kiểm kho: KHÔNG có nút thanh toán
-            btnThem.Enabled = chuaThanhToan;
-            btnThayDoiSoLuong.Enabled = chuaThanhToan;
-            btnXoaSanPham.Enabled = chuaThanhToan;
-            btnHuyPhieu.Enabled = chuaThanhToan;
+            if (e.RowIndex < 0 || e.RowIndex >= dgvDanhSachPhieuNhap.Rows.Count) return;
+
+            try
+            {
+                var cellValue = dgvDanhSachPhieuNhap.Rows[e.RowIndex].Cells["MaPN"].Value;
+                if (cellValue == null || cellValue == DBNull.Value) return;
+
+                maPN = Convert.ToInt32(cellValue);
+                var phieu = phieuNhapBLL.GetById(maPN);
+                if (phieu == null) return;
+                string vaiTro = _nhanVien.MaChucVuNavigation?.TenChucVu;
+                bool chuaThanhToan = (phieu.TrangThaiThanhToan == "Chưa thanh toán");
+
+                btnThanhToan.Visible = false;
+                btnThanhToan.Enabled = false;
+
+                if (vaiTro == "Nhân viên kiểm kho")
+                {
+                    btnThem.Enabled = chuaThanhToan;
+                    btnThayDoiSoLuong.Enabled = chuaThanhToan;
+                    btnXoaSanPham.Enabled = chuaThanhToan;
+                    btnHuyPhieu.Enabled = chuaThanhToan;
+                }
+                else if (vaiTro == "Quản lý kho" || vaiTro == "Quản trị viên")
+                {
+                    btnThanhToan.Visible = true;
+                    btnThanhToan.Enabled = chuaThanhToan;
+
+                    btnThem.Enabled = chuaThanhToan;
+                    btnThayDoiSoLuong.Enabled = chuaThanhToan;
+                    btnXoaSanPham.Enabled = chuaThanhToan;
+                    btnHuyPhieu.Enabled = chuaThanhToan;
+                }
+
+                LoadCTPN(maPN);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi chọn phiếu: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
-        else if (vaiTro == "Quản lý kho" || vaiTro == "Quản trị viên")
-        {
-            // Quản lý/Admin: có quyền thanh toán
-            btnThanhToan.Visible = true;
-            btnThanhToan.Enabled = chuaThanhToan;
-
-            btnThem.Enabled = chuaThanhToan;
-            btnThayDoiSoLuong.Enabled = chuaThanhToan;
-            btnXoaSanPham.Enabled = chuaThanhToan;
-            btnHuyPhieu.Enabled = chuaThanhToan;
-        }
-
-        // 4. Load chi tiết sản phẩm của phiếu đó lên
-        LoadCTPN(maPN);
-    }
-    catch (Exception ex)
-    {
-        MessageBox.Show("Lỗi khi chọn phiếu: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-    }
-}
-
-
         private void LoadCTPN(int maPX)
         {
-            // 1. Get list
             var list = phieuNhapCtBLL.GetAll(
                    x => x.MaCtspNavigation.MaSpNavigation,
                    x => x.MaCtspNavigation.MaMauNavigation!,
@@ -192,10 +167,7 @@ namespace QuanLyGiay.GUI.Nhập_hàng
                    .Where(x => x.MaPhieuNhap == maPX)
                    .ToList();
 
-            // 2. Clear old columns
             dgvGioHang.Columns.Clear();
-
-            // 3. Set DataSource
             dgvGioHang.DataSource = list.Select((ct, index) => new
             {
                 STT = index + 1,
@@ -207,8 +179,6 @@ namespace QuanLyGiay.GUI.Nhập_hàng
                 DonGia = ct.MaCtspNavigation?.DonGiaNhap.ToString("N0") + "đ",
                 ThanhTien = (ct.SoLuong * (ct.MaCtspNavigation?.DonGiaNhap ?? 0)).ToString("N0") + "đ"
             }).ToList();
-
-            // 6. Tổng tiền
             _tongTien = list.Sum(x => x.SoLuong * (x.MaCtspNavigation?.DonGiaNhap ?? 1));
             lbTongTien.Text = "Tổng tiền: " + _tongTien.ToString("N0") + " VNĐ";
 
@@ -222,7 +192,7 @@ namespace QuanLyGiay.GUI.Nhập_hàng
 
             foreach (DataGridViewColumn column in dgvGioHang.Columns)
             {
-                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter; // Căn giữa tiêu đề cột
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
             }
         }
         private void btnThem_Click(object sender, EventArgs e)
@@ -235,8 +205,6 @@ namespace QuanLyGiay.GUI.Nhập_hàng
 
             var phieu = phieuNhapBLL.GetById(maPN);
             if (phieu == null) return;
-
-            // Sửa dòng này trong btnThem_Click
             if (phieu.TrangThaiThanhToan == "Đã thanh toán")
             {
                 MessageBox.Show("Phiếu này đã thanh toán, không thể thêm sản phẩm!");
@@ -249,8 +217,6 @@ namespace QuanLyGiay.GUI.Nhập_hàng
             LoadDataGioHang();
             TinhTongTien();
         }
-
-        // Nếu bạn chưa có 2 hàm này, hãy thêm vào cuối file PhieuNhapF.cs:
         private void LoadDataGioHang()
         {
             dgvGioHang.DataSource = phieuNhapCtBLL.GetAll().Where(x => x.MaPhieuNhap == maPN).ToList();
@@ -260,13 +226,8 @@ namespace QuanLyGiay.GUI.Nhập_hàng
         {
             try
             {
-                // 1. Lấy danh sách chi tiết dựa trên MaPhieuNhap (Khớp với Model bạn gửi)
                 var chiTiet = phieuNhapCtBLL.GetAll().Where(x => x.MaPhieuNhap == maPN).ToList();
-
-                // 2. Tính tổng: Số lượng * DonGia (Sửa GiaNhap thành DonGia)
                 decimal tongTien = chiTiet.Sum(x => x.SoLuong * x.DonGia);
-
-                // 3. Hiển thị lên Label lbTongTien
                 lbTongTien.Text = tongTien.ToString("N0") + " VNĐ";
             }
             catch (Exception ex)
@@ -276,7 +237,7 @@ namespace QuanLyGiay.GUI.Nhập_hàng
         }
 
         public void ThemGioHang(int maCtsp, int soLuong, decimal donGia)
-        {   // Kiểm tra mã sản phẩm và số lượng
+        {  
             var spTonTai = phieuNhapCtBLL.GetAll()
                 .Any(x => x.MaPhieuNhap == maPN && x.MaCtsp == maCtsp);
             if (spTonTai)
@@ -284,7 +245,7 @@ namespace QuanLyGiay.GUI.Nhập_hàng
                 MessageBox.Show("Sản phẩm này đã có trong phiếu nhập, vui lòng chỉnh sửa số lượng thay vì thêm mới.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            phieuNhapCtBLL.Add(new ChiTietPhieuNhap() // Tạo mới chi tiết phiếu nhập
+            phieuNhapCtBLL.Add(new ChiTietPhieuNhap()
             {
                 MaPhieuNhap = maPN,
                 MaCtsp = maCtsp,
@@ -292,11 +253,10 @@ namespace QuanLyGiay.GUI.Nhập_hàng
                 DonGia = donGia,
             });
 
-            LoadCTPN(maPN);// Tải lại danh sách chi tiết phiếu nhập
+            LoadCTPN(maPN);
         }
         private void btnThanhToan_Click(object sender, EventArgs e)
         {
-            // 1. Lấy phiếu nhập hiện tại
             var phieuNhap = phieuNhapBLL.GetById(maPN);
             if (phieuNhap == null)
             {
@@ -319,10 +279,7 @@ namespace QuanLyGiay.GUI.Nhập_hàng
 
             if (result == DialogResult.Yes)
             {
-                // Lấy tất cả chi tiết phiếu nhập của phiếu này
                 var chiTiets = phieuNhapCtBLL.GetAll().Where(x => x.MaPhieuNhap == maPN);
-
-                // Cập nhật số lượng sản phẩm trong kho
                 foreach (var chiTiet in chiTiets)
                 {
                     var chiTietSanPham = sanPhamBLL.GetById(chiTiet.MaCtsp);
@@ -331,11 +288,8 @@ namespace QuanLyGiay.GUI.Nhập_hàng
                     chiTietSanPham.SoLuong += chiTiet.SoLuong;
                     sanPhamBLL.Update(chiTietSanPham);
                 }
-
-                // Cập nhật trạng thái phiếu
                 phieuNhap.TrangThaiThanhToan = "Đã thanh toán";
                 phieuNhapBLL.Update(phieuNhap);
-
                 MessageBox.Show("Hoàn thành thanh toán thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadPhieuNhap();
             }
@@ -352,14 +306,10 @@ namespace QuanLyGiay.GUI.Nhập_hàng
 
             phieuNhapBLL.Add(phieuMoi);
             MessageBox.Show("Thêm phiếu nhập thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            // Cập nhật lại filter để thấy phiếu mới
             trangThaiThanhToan = "Chưa thanh toán";
             cbTrangThai.SelectedItem = "Chưa thanh toán";
 
             LoadPhieuNhap();
-
-            // Tự động chọn dòng cuối cùng (phiếu vừa tạo)
             if (dgvDanhSachPhieuNhap.Rows.Count > 0)
             {
                 int lastIndex = dgvDanhSachPhieuNhap.Rows.Count - 1;
@@ -370,14 +320,14 @@ namespace QuanLyGiay.GUI.Nhập_hàng
         }
         private void cbTrangThai_SelectedIndexChanged(object sender, EventArgs e)
         {
-            trangThaiThanhToan = cbTrangThai!.SelectedItem!.ToString()!;
+            if (cbTrangThai.SelectedItem == null) return;
+
+            trangThaiThanhToan = cbTrangThai.SelectedItem.ToString();
             LoadPhieuNhap();
             maPN = 0;
 
             dgvGioHang.DataSource = null;
             dgvGioHang.Columns.Clear();
-
-            //btnThem.Enabled = (trangThaiThanhToan == "Chưa thanh toán");
         }
         private void btnThayDoiSoLuong_Click(object sender, EventArgs e)
         {
@@ -395,7 +345,7 @@ namespace QuanLyGiay.GUI.Nhập_hàng
             var ct = phieuNhapCtBLL.GetById(maCT);
             if (ct == null) return;
 
-            var phieuNhap = phieuNhapBLL.GetById(ct.MaPhieuNhap); // Giả sử ct có MaPn
+            var phieuNhap = phieuNhapBLL.GetById(ct.MaPhieuNhap);
 
             PhieuNhapSoLuong frm = new PhieuNhapSoLuong(ct.SoLuong);
             if (frm.ShowDialog() == DialogResult.OK)
@@ -428,10 +378,9 @@ namespace QuanLyGiay.GUI.Nhập_hàng
                 phieuNhapCtBLL.Delete(maCT);
                 MessageBox.Show("Xóa thành công.");
                 LoadCTPN(maPN);
-                maCT = 0; // reset sau khi xóa
+                maCT = 0;
             }
         }
-
         private void btnHuyPhieu_Click(object sender, EventArgs e)
         {
             var phieuNhap = phieuNhapBLL.GetById(maPN);
@@ -458,10 +407,8 @@ namespace QuanLyGiay.GUI.Nhập_hàng
                 dgvGioHang.Columns.Clear();
             }
         }
-
         private void dgvDanhSachPhieuNhap_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-
         }
     }
 }

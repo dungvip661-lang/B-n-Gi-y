@@ -499,7 +499,7 @@ namespace QuanLyGiay.Migrations
                             MatKhau = "123",
                             NhanVienId = 1,
                             TenDangNhap = "admin",
-                            TrangThai = "Đang Hoạt động"
+                            TrangThai = "Hoạt động"
                         });
                 });
 

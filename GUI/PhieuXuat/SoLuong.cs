@@ -33,11 +33,11 @@ namespace QuanLyGiay.GUI
         {
             if (MessageBox.Show("Bạn có thật sự muốn thoát không?", "Thông báo", MessageBoxButtons.YesNo) == DialogResult.No)
             {
-                return; // Không làm gì nếu người dùng chọn "No"
+                return; 
             }
             else
             {
-                this.Close(); // Đóng form nếu người dùng chọn "Yes"
+                this.Close(); 
             }
         }
 
@@ -52,15 +52,15 @@ namespace QuanLyGiay.GUI
             {
 
                 MessageBox.Show("Số lượng không hợp lệ", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return; // Trả về nếu không thể chuyển đổi sang số nguyên
+                return; 
             }
             if(input <= 0)
             {
                 MessageBox.Show("Số lượng phải lớn hơn 0", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            SoLuongSanPham = input; // Lưu giá trị số lượng vào thuộc tính
-            this.Close(); // Đóng form hiện tại
+            SoLuongSanPham = input; 
+            this.Close(); 
         }
 
         private void SoLuong_FormClosing(object sender, FormClosingEventArgs e)
