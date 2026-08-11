@@ -179,6 +179,7 @@
             txtTim.Location = new Point(649, 31);
             txtTim.Margin = new Padding(2);
             txtTim.Name = "txtTim";
+            txtTim.PlaceholderText = "Tìm kiếm sản phẩm theo tên";
             txtTim.Size = new Size(281, 29);
             txtTim.TabIndex = 10;
             txtTim.TextChanged += txtTim_TextChanged;

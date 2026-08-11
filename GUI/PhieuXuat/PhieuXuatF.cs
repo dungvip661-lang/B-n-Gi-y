@@ -699,7 +699,6 @@ namespace QuanLyGiay.GUI
                 document.Add(table);
                 document.Add(new Paragraph("\n\n"));
 
-                // 4. Tổng tiền
                 Paragraph pTongCong = new Paragraph($"Tổng cộng: {tongTien:N0} VND", summaryFont);
                 pTongCong.Alignment = Element.ALIGN_RIGHT;
                 document.Add(pTongCong);
@@ -714,7 +713,6 @@ namespace QuanLyGiay.GUI
                 pTienThua.Alignment = Element.ALIGN_RIGHT;
                 document.Add(pTienThua);
 
-                // 5. Cảm ơn
                 document.Add(new Paragraph("\n\n\n"));
                 Paragraph pCamOn = new Paragraph("Cảm ơn quý khách!", normalFont);
                 pCamOn.Alignment = Element.ALIGN_LEFT;

@@ -276,11 +276,9 @@ namespace QuanLyGiay.GUI
         };
                 DinhDangLuoiDoanhThu();
 
-                // 1. Cập nhật bảng tổng hợp lớn
                 var danhSachTong = LayDanhSachThongKeNhanVien(tuNgayDT, denNgayDT, true);
                 HienThiDuLieu(danhSachTong);
 
-                // 2. Cập nhật bảng nhỏ theo bộ lọc
                 var danhSachTheoNgay = LayDanhSachThongKeNhanVien(tuNgayDT, denNgayDT, false);
                 string loaiLoc = cmbBoLocNhanVien.SelectedIndex == 1 ? "DoanhThu" : "DonHang";
 

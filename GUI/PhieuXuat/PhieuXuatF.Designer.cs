@@ -374,10 +374,10 @@
             // 
             textBox1.Anchor = AnchorStyles.Top;
             textBox1.BorderStyle = BorderStyle.FixedSingle;
-            textBox1.Location = new Point(175, 399);
+            textBox1.Location = new Point(244, 397);
             textBox1.Margin = new Padding(2);
             textBox1.Name = "textBox1";
-            textBox1.RightToLeft = RightToLeft.No;
+            textBox1.PlaceholderText = "Tìm kiếm sản phẩm theo tên";
             textBox1.Size = new Size(319, 26);
             textBox1.TabIndex = 31;
             textBox1.TextChanged += textBox1_TextChanged;

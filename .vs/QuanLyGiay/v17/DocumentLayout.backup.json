@@ -3,8 +3,68 @@
   "WorkspaceRootPath": "G:\\Du-An-Giay\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|G:\\Du-An-Giay\\gui\\quanlyncc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\quanlyncc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|G:\\Du-An-Giay\\gui\\quanlynhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\quanlynhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\quanlygiay.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:quanlygiay.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|G:\\Du-An-Giay\\gui\\phieuxuat\\phieuxuatf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\phieuxuat\\phieuxuatf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\gui\\phieuxuat\\phieuxuatf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\phieuxuat\\phieuxuatf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\gui\\quenmatkhauf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\quenmatkhauf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\helpers\\themehelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:helpers\\themehelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\gui\\phieuxuat\\phieuxuatf.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\phieuxuat\\phieuxuatf.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\gui\\quanlysanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\quanlysanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\gui\\quanlyncc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\quanlyncc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\gui\\thongke.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\thongke.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\gui\\phieuxuat\\soluong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\phieuxuat\\soluong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\formmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:formmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\gui\\thongke.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\thongke.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\formmain.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:formmain.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\gui\\addandupdate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -39,16 +99,8 @@
       "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\phieuxuat\\soluong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|G:\\Du-An-Giay\\gui\\phieuxuat\\phieuxuatf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\phieuxuat\\phieuxuatf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\gui\\phieuxuat\\khachhangf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\phieuxuat\\khachhangf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\gui\\thongke.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\thongke.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\gui\\quenmatkhauf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -63,19 +115,7 @@
       "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\quanlynhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|G:\\Du-An-Giay\\gui\\quanlynhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\quanlynhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\gui\\quanlyncc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\quanlyncc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|G:\\Du-An-Giay\\gui\\quanlyncc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\quanlyncc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|g:\\du-an-giay\\gui\\addandupdate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|G:\\Du-An-Giay\\gui\\addandupdate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{68D18D52-E34D-482D-B57D-728A8F25C15F}|QuanLyGiay.csproj|solutionrelative:gui\\addandupdate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
@@ -102,11 +142,136 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 31,
           "Children": [
             {
               "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "QuanLyGiay",
+              "DocumentMoniker": "G:\\Du-An-Giay\\QuanLyGiay.csproj",
+              "RelativeDocumentMoniker": "QuanLyGiay.csproj",
+              "ToolTip": "G:\\Du-An-Giay\\QuanLyGiay.csproj",
+              "RelativeToolTip": "QuanLyGiay.csproj",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAcwBwAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-08-11T08:57:33.403Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "PhieuXuatF.Designer.cs",
+              "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\PhieuXuat\\PhieuXuatF.Designer.cs",
+              "RelativeDocumentMoniker": "GUI\\PhieuXuat\\PhieuXuatF.Designer.cs",
+              "ToolTip": "G:\\Du-An-Giay\\GUI\\PhieuXuat\\PhieuXuatF.Designer.cs",
+              "RelativeToolTip": "GUI\\PhieuXuat\\PhieuXuatF.Designer.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAADgvysCAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T08:48:49.211Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ThemeHelper.cs",
+              "DocumentMoniker": "G:\\Du-An-Giay\\Helpers\\ThemeHelper.cs",
+              "RelativeDocumentMoniker": "Helpers\\ThemeHelper.cs",
+              "ToolTip": "G:\\Du-An-Giay\\Helpers\\ThemeHelper.cs",
+              "RelativeToolTip": "Helpers\\ThemeHelper.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAIwCkAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T08:43:14.682Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ThongKe.cs [Design]",
+              "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\ThongKe.cs",
+              "RelativeDocumentMoniker": "GUI\\ThongKe.cs",
+              "ToolTip": "G:\\Du-An-Giay\\GUI\\ThongKe.cs [Design]",
+              "RelativeToolTip": "GUI\\ThongKe.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T08:38:30.089Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "QuenMatKhauF.cs [Design]",
+              "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\QuenMatKhauF.cs",
+              "RelativeDocumentMoniker": "GUI\\QuenMatKhauF.cs",
+              "ToolTip": "G:\\Du-An-Giay\\GUI\\QuenMatKhauF.cs [Design]",
+              "RelativeToolTip": "GUI\\QuenMatKhauF.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T08:38:28.627Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "QuanLySanPham.cs [Design]",
+              "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\QuanLySanPham.cs",
+              "RelativeDocumentMoniker": "GUI\\QuanLySanPham.cs",
+              "ToolTip": "G:\\Du-An-Giay\\GUI\\QuanLySanPham.cs [Design]",
+              "RelativeToolTip": "GUI\\QuanLySanPham.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T08:38:27.128Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "SoLuong.cs [Design]",
+              "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\PhieuXuat\\SoLuong.cs",
+              "RelativeDocumentMoniker": "GUI\\PhieuXuat\\SoLuong.cs",
+              "ToolTip": "G:\\Du-An-Giay\\GUI\\PhieuXuat\\SoLuong.cs [Design]",
+              "RelativeToolTip": "GUI\\PhieuXuat\\SoLuong.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T08:32:40.766Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "FormMain.cs [Design]",
+              "DocumentMoniker": "G:\\Du-An-Giay\\FormMain.cs",
+              "RelativeDocumentMoniker": "FormMain.cs",
+              "ToolTip": "G:\\Du-An-Giay\\FormMain.cs [Design]",
+              "RelativeToolTip": "FormMain.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T08:28:33.572Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Program.cs",
+              "DocumentMoniker": "G:\\Du-An-Giay\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "G:\\Du-An-Giay\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T06:42:17.334Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "FormMain.Designer.cs",
+              "DocumentMoniker": "G:\\Du-An-Giay\\FormMain.Designer.cs",
+              "RelativeDocumentMoniker": "FormMain.Designer.cs",
+              "ToolTip": "G:\\Du-An-Giay\\FormMain.Designer.cs",
+              "RelativeToolTip": "FormMain.Designer.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAwD4AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T06:40:58.897Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
               "Title": "SanPhamF.cs",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\PhieuNhap\\SanPhamF.cs",
               "RelativeDocumentMoniker": "GUI\\PhieuNhap\\SanPhamF.cs",
@@ -119,7 +284,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 19,
               "Title": "PhieuNhapSoLuong.cs",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\PhieuNhap\\PhieuNhapSoLuong.cs",
               "RelativeDocumentMoniker": "GUI\\PhieuNhap\\PhieuNhapSoLuong.cs",
@@ -132,7 +297,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 21,
               "Title": "PhieuNhapF.cs",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\PhieuNhap\\PhieuNhapF.cs",
               "RelativeDocumentMoniker": "GUI\\PhieuNhap\\PhieuNhapF.cs",
@@ -145,7 +310,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 23,
               "Title": "SoLuong.cs",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\PhieuXuat\\SoLuong.cs",
               "RelativeDocumentMoniker": "GUI\\PhieuXuat\\SoLuong.cs",
@@ -158,20 +323,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 4,
               "Title": "PhieuXuatF.cs",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\PhieuXuat\\PhieuXuatF.cs",
               "RelativeDocumentMoniker": "GUI\\PhieuXuat\\PhieuXuatF.cs",
               "ToolTip": "G:\\Du-An-Giay\\GUI\\PhieuXuat\\PhieuXuatF.cs",
               "RelativeToolTip": "GUI\\PhieuXuat\\PhieuXuatF.cs",
-              "ViewState": "AgIAABAAAAAAAAAAAAAAAB0AAAAgAAAAAAAAAA==",
+              "ViewState": "AgIAAP0AAAAAAAAAAAAIwBEBAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-10T16:01:06.683Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 24,
               "Title": "KhachHangF.cs",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\PhieuXuat\\KhachHangF.cs",
               "RelativeDocumentMoniker": "GUI\\PhieuXuat\\KhachHangF.cs",
@@ -179,25 +344,24 @@
               "RelativeToolTip": "GUI\\PhieuXuat\\KhachHangF.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAJAAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-10T16:00:24.837Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-10T16:00:24.837Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 14,
               "Title": "ThongKe.cs",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\ThongKe.cs",
               "RelativeDocumentMoniker": "GUI\\ThongKe.cs",
               "ToolTip": "G:\\Du-An-Giay\\GUI\\ThongKe.cs",
               "RelativeToolTip": "GUI\\ThongKe.cs",
-              "ViewState": "AgIAAD8BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAEUBAAAAAAAAAAAgwBgBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-10T16:00:03.269Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 25,
               "Title": "QuenMatKhauF.cs",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\QuenMatKhauF.cs",
               "RelativeDocumentMoniker": "GUI\\QuenMatKhauF.cs",
@@ -210,7 +374,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 26,
               "Title": "QuanLySanPham.cs",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\QuanLySanPham.cs",
               "RelativeDocumentMoniker": "GUI\\QuanLySanPham.cs",
@@ -223,7 +387,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 27,
               "Title": "QuanLyNhanVien.cs",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\QuanLyNhanVien.cs",
               "RelativeDocumentMoniker": "GUI\\QuanLyNhanVien.cs",
@@ -236,20 +400,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 9,
               "Title": "QuanLyNCC.cs",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\QuanLyNCC.cs",
               "RelativeDocumentMoniker": "GUI\\QuanLyNCC.cs",
               "ToolTip": "G:\\Du-An-Giay\\GUI\\QuanLyNCC.cs",
               "RelativeToolTip": "GUI\\QuanLyNCC.cs",
-              "ViewState": "AgIAAI4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAI4AAAAAAAAAAAAAAKUAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-10T15:57:09.517Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 16,
               "Title": "AddAndUpdate.cs",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\AddAndUpdate.cs",
               "RelativeDocumentMoniker": "GUI\\AddAndUpdate.cs",
@@ -262,7 +426,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 28,
               "Title": "AddAndUpdate.cs [Design]",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\AddAndUpdate.cs",
               "RelativeDocumentMoniker": "GUI\\AddAndUpdate.cs",
@@ -274,7 +438,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 30,
               "Title": "FormDangNhap.cs",
               "DocumentMoniker": "G:\\Du-An-Giay\\FormDangNhap.cs",
               "RelativeDocumentMoniker": "FormDangNhap.cs",
@@ -287,7 +451,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 31,
               "Title": "FormMain.cs",
               "DocumentMoniker": "G:\\Du-An-Giay\\FormMain.cs",
               "RelativeDocumentMoniker": "FormMain.cs",
@@ -300,7 +464,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 32,
               "Title": "QuanLySanPham.Designer.cs",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\QuanLySanPham.Designer.cs",
               "RelativeDocumentMoniker": "GUI\\QuanLySanPham.Designer.cs",
@@ -313,7 +477,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 29,
               "Title": "FormDangNhap.cs [Design]",
               "DocumentMoniker": "G:\\Du-An-Giay\\FormDangNhap.cs",
               "RelativeDocumentMoniker": "FormDangNhap.cs",
@@ -325,7 +489,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 3,
               "Title": "PhieuXuatF.cs [Design]",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\PhieuXuat\\PhieuXuatF.cs",
               "RelativeDocumentMoniker": "GUI\\PhieuXuat\\PhieuXuatF.cs",
@@ -337,7 +501,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 20,
               "Title": "PhieuNhapSoLuong.cs [Design]",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\PhieuNhap\\PhieuNhapSoLuong.cs",
               "RelativeDocumentMoniker": "GUI\\PhieuNhap\\PhieuNhapSoLuong.cs",
@@ -349,7 +513,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 18,
               "Title": "SanPhamF.cs [Design]",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\PhieuNhap\\SanPhamF.cs",
               "RelativeDocumentMoniker": "GUI\\PhieuNhap\\SanPhamF.cs",
@@ -361,7 +525,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 22,
               "Title": "PhieuNhapF.cs [Design]",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\PhieuNhap\\PhieuNhapF.cs",
               "RelativeDocumentMoniker": "GUI\\PhieuNhap\\PhieuNhapF.cs",
@@ -373,7 +537,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 0,
               "Title": "QuanLyNCC.cs [Design]",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\QuanLyNCC.cs",
               "RelativeDocumentMoniker": "GUI\\QuanLyNCC.cs",
@@ -385,7 +549,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 1,
               "Title": "QuanLyNhanVien.cs [Design]",
               "DocumentMoniker": "G:\\Du-An-Giay\\GUI\\QuanLyNhanVien.cs",
               "RelativeDocumentMoniker": "GUI\\QuanLyNhanVien.cs",

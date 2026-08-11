@@ -129,10 +129,12 @@
             // 
             // txbTim
             // 
+            txbTim.AutoCompleteMode = AutoCompleteMode.Append;
             txbTim.BorderStyle = BorderStyle.FixedSingle;
             txbTim.Font = new Font("Segoe UI", 12F);
-            txbTim.Location = new Point(829, 14);
+            txbTim.Location = new Point(826, 38);
             txbTim.Name = "txbTim";
+            txbTim.PlaceholderText = "Tìm kiếm nhân viên theo tên";
             txbTim.Size = new Size(319, 29);
             txbTim.TabIndex = 9;
             txbTim.TextChanged += txbTim_TextChanged;
@@ -141,7 +143,7 @@
             // 
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label6.Location = new Point(694, 21);
+            label6.Location = new Point(736, 42);
             label6.Name = "label6";
             label6.Size = new Size(75, 20);
             label6.TabIndex = 8;
