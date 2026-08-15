@@ -45,13 +45,13 @@ namespace QuanLyGiay.GUI.Hóa_đơn
             }
 
 
-            return true; // Hợp lệ
+            return true; 
         }
         private void btnThem_Click(object sender, EventArgs e)
         {
             if (CheckNull() == false)
             {
-                return; // Dừng nếu có trường hợp không hợp lệ
+                return; 
             }
             try
             {
@@ -64,8 +64,8 @@ namespace QuanLyGiay.GUI.Hóa_đơn
                 };
                 GenericBLL.Add(khachHang);
                 MessageBox.Show("Thêm khách hàng thành công", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                ResetForm(); // Reset form sau khi thêm thành công
-                LoadKhachHang(); // Tải lại danh sách khách hàng
+                ResetForm(); 
+                LoadKhachHang();
             }
 
             catch (Exception)
@@ -141,8 +141,8 @@ namespace QuanLyGiay.GUI.Hóa_đơn
             if (Kh != null)
             {
                 MessageBox.Show($"Đã chọn khách hàng: {Kh.Ten}", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                this.DialogResult = DialogResult.OK; // Trả về DialogResult OK để xác nhận
-                this.Close(); // Đóng form sau khi xác nhận
+                this.DialogResult = DialogResult.OK; 
+                this.Close(); 
             }
             else
             {

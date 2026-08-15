@@ -66,8 +66,8 @@
             panel2 = new Panel();
             dgvMs = new DataGridView();
             groupBox4 = new GroupBox();
-            button1 = new Button();
             btnDeleteMs = new Button();
+            button2 = new Button();
             btnEditMs = new Button();
             btnAddMs = new Button();
             txbMs = new TextBox();
@@ -80,7 +80,7 @@
             panel1 = new Panel();
             dgvKt = new DataGridView();
             groupBox3 = new GroupBox();
-            button2 = new Button();
+            button1 = new Button();
             btnDeleteKt = new Button();
             btnEditKt = new Button();
             btnAddKt = new Button();
@@ -179,6 +179,7 @@
             txtTim.Location = new Point(649, 31);
             txtTim.Margin = new Padding(2);
             txtTim.Name = "txtTim";
+            txtTim.PlaceholderText = "Tìm kiếm sản phẩm theo tên";
             txtTim.Size = new Size(281, 29);
             txtTim.TabIndex = 10;
             txtTim.TextChanged += txtTim_TextChanged;
@@ -610,8 +611,8 @@
             // 
             // groupBox4
             // 
-            groupBox4.Controls.Add(button1);
             groupBox4.Controls.Add(btnDeleteMs);
+            groupBox4.Controls.Add(button2);
             groupBox4.Controls.Add(btnEditMs);
             groupBox4.Controls.Add(btnAddMs);
             groupBox4.Controls.Add(txbMs);
@@ -624,21 +625,6 @@
             groupBox4.TabIndex = 0;
             groupBox4.TabStop = false;
             groupBox4.Text = "Màu Sắc";
-            // 
-            // button1
-            // 
-            button1.BackColor = Color.PaleTurquoise;
-            button1.Image = Properties.Resources.icons8_clean_30;
-            button1.ImageAlign = ContentAlignment.MiddleLeft;
-            button1.Location = new Point(410, 46);
-            button1.Margin = new Padding(2);
-            button1.Name = "button1";
-            button1.Size = new Size(110, 30);
-            button1.TabIndex = 4;
-            button1.Text = "Làm mới";
-            button1.TextAlign = ContentAlignment.MiddleRight;
-            button1.UseVisualStyleBackColor = false;
-            button1.Click += button1_Click;
             // 
             // btnDeleteMs
             // 
@@ -653,6 +639,21 @@
             btnDeleteMs.Text = "Xóa";
             btnDeleteMs.UseVisualStyleBackColor = false;
             btnDeleteMs.Click += btnDeleteMs_Click;
+            // 
+            // button2
+            // 
+            button2.BackColor = Color.PaleTurquoise;
+            button2.Image = Properties.Resources.icons8_clean_30;
+            button2.ImageAlign = ContentAlignment.MiddleLeft;
+            button2.Location = new Point(409, 50);
+            button2.Margin = new Padding(2);
+            button2.Name = "button2";
+            button2.Size = new Size(110, 30);
+            button2.TabIndex = 5;
+            button2.Text = "Làm mới";
+            button2.TextAlign = ContentAlignment.MiddleRight;
+            button2.UseVisualStyleBackColor = false;
+            button2.Click += button2_Click;
             // 
             // btnEditMs
             // 
@@ -736,7 +737,7 @@
             button4.TabIndex = 3;
             button4.Text = "Xóa";
             button4.UseVisualStyleBackColor = false;
-            button4.Click += button4_Click;
+            button4.Click += btnDeleteTh_Click;
             // 
             // button5
             // 
@@ -750,7 +751,7 @@
             button5.TabIndex = 2;
             button5.Text = "Sửa";
             button5.UseVisualStyleBackColor = false;
-            button5.Click += button5_Click;
+            button5.Click += btnEditTh_Click;
             // 
             // button6
             // 
@@ -765,7 +766,7 @@
             button6.TabIndex = 1;
             button6.Text = "Thêm";
             button6.UseVisualStyleBackColor = false;
-            button6.Click += button6_Click;
+            button6.Click += btnAddTh_Click;
             // 
             // textBox1
             // 
@@ -804,7 +805,7 @@
             // 
             // groupBox3
             // 
-            groupBox3.Controls.Add(button2);
+            groupBox3.Controls.Add(button1);
             groupBox3.Controls.Add(btnDeleteKt);
             groupBox3.Controls.Add(btnEditKt);
             groupBox3.Controls.Add(btnAddKt);
@@ -819,20 +820,20 @@
             groupBox3.TabStop = false;
             groupBox3.Text = "Kích thước";
             // 
-            // button2
+            // button1
             // 
-            button2.BackColor = Color.PaleTurquoise;
-            button2.Image = Properties.Resources.icons8_clean_30;
-            button2.ImageAlign = ContentAlignment.MiddleLeft;
-            button2.Location = new Point(409, 50);
-            button2.Margin = new Padding(2);
-            button2.Name = "button2";
-            button2.Size = new Size(110, 30);
-            button2.TabIndex = 5;
-            button2.Text = "Làm mới";
-            button2.TextAlign = ContentAlignment.MiddleRight;
-            button2.UseVisualStyleBackColor = false;
-            button2.Click += button2_Click;
+            button1.BackColor = Color.PaleTurquoise;
+            button1.Image = Properties.Resources.icons8_clean_30;
+            button1.ImageAlign = ContentAlignment.MiddleLeft;
+            button1.Location = new Point(407, 50);
+            button1.Margin = new Padding(2);
+            button1.Name = "button1";
+            button1.Size = new Size(110, 30);
+            button1.TabIndex = 4;
+            button1.Text = "Làm mới";
+            button1.TextAlign = ContentAlignment.MiddleRight;
+            button1.UseVisualStyleBackColor = false;
+            button1.Click += button1_Click;
             // 
             // btnDeleteKt
             // 

@@ -72,7 +72,7 @@ namespace QuanLyGiay.GUI.Nhập_hàng
 
             foreach (DataGridViewColumn column in dgvSP.Columns)
             {
-                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter; // Căn giữa tiêu đề cột
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter; 
 
             }
 
@@ -102,23 +102,23 @@ namespace QuanLyGiay.GUI.Nhập_hàng
              if (string.IsNullOrWhiteSpace(txtSoluongNhap.Text))
                 {
                     MessageBox.Show("Vui lòng nhập số lượng!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    txtSoluongNhap.Focus(); // Đưa con trỏ về lại ô nhập
+                    txtSoluongNhap.Focus(); 
                     return;
                 }
 
                 if (!int.TryParse(txtSoluongNhap.Text.Trim(), out int soLuong))
                 {
                     MessageBox.Show("Vui lòng chỉ nhập số nguyên!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    txtSoluongNhap.Clear(); // Xoá nội dung sai
-                    txtSoluongNhap.Focus(); // Đưa con trỏ về lại ô nhập
+                    txtSoluongNhap.Clear(); 
+                    txtSoluongNhap.Focus(); 
                     return;
                 }
 
                 if (soLuong <= 0)
                 {
                     MessageBox.Show("Số lượng phải lớn hơn 0!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    txtSoluongNhap.Clear(); // Xoá số lượng <= 0
-                    txtSoluongNhap.Focus(); // Đưa con trỏ về lại ô nhập
+                    txtSoluongNhap.Clear(); 
+                    txtSoluongNhap.Focus(); 
                     return;
                 }
 
@@ -146,7 +146,6 @@ namespace QuanLyGiay.GUI.Nhập_hàng
                     x => x.MaSpNavigation.MaNccNavigation
                 );
 
-                // Lọc theo tên sản phẩm
                 var ketQua = danhSach
                     .Where(sp => sp.MaSpNavigation.TenSp != null &&
                                  sp.MaSpNavigation.TenSp.ToLower().Contains(tuKhoa))

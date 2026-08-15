@@ -60,7 +60,6 @@ namespace QuanLyGiay
                 }).ToList();
             dtgThongTinSP.DataSource = ds;
         }
-
         private void LoadKt()
         {
             var dskt = ktBll.GetAll();
@@ -68,7 +67,6 @@ namespace QuanLyGiay
             cbKichThuoc.DisplayMember = "TenKichThuoc";
             cbKichThuoc.ValueMember = "MaKichThuoc";
         }
-
         private void LoadMs()
         {
             var dsMs = msBll.GetAll();
@@ -93,7 +91,6 @@ namespace QuanLyGiay
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = dsThuongHieu;
         }
-
         private void LoadNcc()
         {
             var dsNcc = nccBll.GetAll();
@@ -108,20 +105,17 @@ namespace QuanLyGiay
             txtDonGia.Clear();
             txtSoLuong.Clear();
             txtTim.Clear();
+            if (cbTH.Items.Count > 0) cbTH.SelectedIndex = 0;
+            if (cbMau.Items.Count > 0) cbMau.SelectedIndex = 0;
+            if (cbKichThuoc.Items.Count > 0) cbKichThuoc.SelectedIndex = 0;
+            if (cbNcc.Items.Count > 0) cbNcc.SelectedIndex = 0;
 
-            // Thêm phần này để các ô tự chọn quay về mục đầu tiên
-            if (cbTH.Items.Count > 0) cbTH.SelectedIndex = 0;       // Thương hiệu
-            if (cbMau.Items.Count > 0) cbMau.SelectedIndex = 0;     // Màu sắc
-            if (cbKichThuoc.Items.Count > 0) cbKichThuoc.SelectedIndex = 0; // Kích thước
-            if (cbNcc.Items.Count > 0) cbNcc.SelectedIndex = 0;    // Nhà cung cấp
-
-            rbConHang.Checked = true; // Mặc định chọn trạng thái Còn hàng
+            rbConHang.Checked = true;
         }
         private void addSp()
         {
             try
             {
-                // 1. Kiểm tra dữ liệu số trước
                 if (!decimal.TryParse(txtDonGia.Text, out decimal donGiaNhap) ||
                     !int.TryParse(txtSoLuong.Text, out int soLuong) ||
                     soLuong < 0 || donGiaNhap < 0)
@@ -135,34 +129,30 @@ namespace QuanLyGiay
                     MessageBox.Show("Vui lòng nhập tên sản phẩm!");
                     return;
                 }
-
-                // 2. TẠO MỚI SẢN PHẨM (Nếu bạn muốn tạo mới hoàn toàn)
                 SanPham sp = new SanPham();
                 sp.TenSp = txtTen.Text.Trim();
                 sp.MaNcc = Convert.ToInt32(cbNcc.SelectedValue);
                 sp.MaThuongHieu = Convert.ToInt32(cbTH.SelectedValue);
                 sp.TrangThai = rbConHang.Checked ? "Còn hàng" : "Ngừng kinh doanh";
 
-                // 3. TẠO CHI TIẾT SẢN PHẨM
                 ChiTietSanPham ctsp = new ChiTietSanPham();
                 ctsp.DonGiaNhap = donGiaNhap;
                 ctsp.SoLuong = soLuong;
                 ctsp.MaKichThuoc = Convert.ToInt32(cbKichThuoc.SelectedValue);
                 ctsp.MaMau = Convert.ToInt32(cbMau.SelectedValue);
 
-                // Gán mối quan hệ: Chi tiết này thuộc về sản phẩm vừa tạo
                 ctsp.MaSpNavigation = sp;
 
-                // 4. LƯU (Gọi thông qua BLL của Chi tiết sản phẩm)
                 ctspBll.Add(ctsp);
 
                 LoadDSSP();
                 Clear();
                 MessageBox.Show("Thêm sản phẩm và chi tiết thành công!");
+
+                ResetGiaoDienBanDau();
             }
             catch (Exception ex)
             {
-                // Hiện lỗi chi tiết nhất từ SQL Server để Debug
                 var inner = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
                 MessageBox.Show("Lỗi Database: " + inner);
             }
@@ -171,26 +161,23 @@ namespace QuanLyGiay
         {
             try
             {
-                // Kiểm tra nếu không nhập mã
                 if (string.IsNullOrWhiteSpace(txtMa.Text))
                 {
-                    MessageBox.Show("Vui lòng chọn dữ liệu cần xóa!");
+                    MessageBox.Show("Vui lòng chọn dữ liệu cần xóa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
                 int id = int.Parse(txtMa.Text);
 
-                var timId = ctspBll.GetById(id);
+                var timId = ctspBll.GetAll(x => x.MaSpNavigation).FirstOrDefault(x => x.MaCtsp == id);
 
                 if (timId == null)
                 {
-                    MessageBox.Show("Không tìm thấy sản phẩm cần xóa!");
+                    MessageBox.Show("Không tìm thấy sản phẩm cần xóa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
-
-                // Xác nhận xóa
                 DialogResult result = MessageBox.Show(
-                    "Bạn có chắc chắn muốn xóa không?",
+                    "Bạn có chắc chắn muốn xóa sản phẩm này không?",
                     "Xác nhận xóa",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Warning
@@ -198,16 +185,34 @@ namespace QuanLyGiay
 
                 if (result == DialogResult.No)
                     return;
-
+                int maSp = timId.MaSp;
                 ctspBll.Delete(id);
+
+                bool conChiTietKhac = ctspBll.Exists(x => x.MaSp == maSp);
+                if (!conChiTietKhac)
+                {
+                    GenericBLL<SanPham> spBll = new GenericBLL<SanPham>();
+                    spBll.Delete(maSp);
+                }
+
                 LoadDSSP();
                 Clear();
 
-                MessageBox.Show("Xóa thành công!");
+                MessageBox.Show("Xóa thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi: " + ex.Message);
+                var inner = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+
+                if (inner.Contains("FOREIGN KEY") || inner.Contains("REFERENCE"))
+                {
+                    MessageBox.Show("Không thể xóa sản phẩm này vì đã có dữ liệu hóa đơn/phếu nhập liên quan!\n\nGợi ý: Bạn nên chuyển trạng thái sang 'Ngừng kinh doanh' thay vì xóa.",
+                                    "Cảnh báo ràng buộc dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                else
+                {
+                    MessageBox.Show("Lỗi Database: " + inner, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
 
@@ -217,67 +222,62 @@ namespace QuanLyGiay
             {
                 if (string.IsNullOrWhiteSpace(txtMa.Text))
                 {
-                    MessageBox.Show("Vui lòng chọn dữ liệu cần sửa!");
+                    MessageBox.Show("Vui lòng chọn dữ liệu cần sửa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
-                int id = int.Parse(txtMa.Text);
-                var timId = ctspBll.GetById(id);
-
-                if (timId == null)
+                if (!int.TryParse(txtMa.Text, out int id))
                 {
-                    MessageBox.Show("Không tìm thấy sản phẩm cần sửa!");
+                    MessageBox.Show("Mã sản phẩm không hợp lệ!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
                 if (string.IsNullOrWhiteSpace(txtTen.Text) ||
                     !decimal.TryParse(txtDonGia.Text, out decimal donGiaNhap) ||
-                    !int.TryParse(txtSoLuong.Text, out int soLuong))
+                    !int.TryParse(txtSoLuong.Text, out int soLuong) ||
+                    soLuong < 0 || donGiaNhap < 0)
                 {
-                    MessageBox.Show("Vui lòng nhập đúng và đầy đủ thông tin!");
+                    MessageBox.Show("Vui lòng nhập đúng và đầy đủ thông tin hợp lệ!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
-                if (int.TryParse(txtSoLuong.Text, out int value))
+                var ctsp = ctspBll.GetAll(x => x.MaSpNavigation).FirstOrDefault(x => x.MaCtsp == id);
+
+                if (ctsp == null)
                 {
-                    if (value < 0)
-                    {
-                        MessageBox.Show("Không được nhập số âm!");
-                        return;
-                    }
-                }
-                if (int.TryParse(txtSoLuong.Text, out int ok))
-                {
-                    if (ok < 0)
-                    {
-                        MessageBox.Show("Không được nhập số âm!");
-                        return;
-                    }
+                    MessageBox.Show("Dữ liệu không tồn tại hoặc đã bị xóa trước đó. Vui lòng làm mới lại danh sách!",
+                                    "Lỗi dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    LoadDSSP();
+                    ResetGiaoDienBanDau();
+                    return;
                 }
 
-                // Cập nhật dữ liệu
-                timId.MaSpNavigation.TenSp = txtTen.Text.Trim();
-                timId.DonGiaNhap = donGiaNhap;
-                timId.SoLuong = soLuong;
+                ctsp.DonGiaNhap = donGiaNhap;
+                ctsp.SoLuong = soLuong;
+                ctsp.MaKichThuoc = Convert.ToInt32(cbKichThuoc.SelectedValue);
+                ctsp.MaMau = Convert.ToInt32(cbMau.SelectedValue);
 
-                // Gán ID, không gán tên
-                timId.MaKichThuoc = Convert.ToInt32(cbKichThuoc.SelectedValue);
-                timId.MaSpNavigation.MaThuongHieu = Convert.ToInt32(cbTH.SelectedValue);
-                timId.MaMau = Convert.ToInt32(cbMau.SelectedValue);
-                timId.MaSpNavigation.MaNcc = Convert.ToInt32(cbNcc.SelectedValue);
-                timId.MaSpNavigation.TrangThai = rbConHang.Checked ? "Còn hàng" : "Ngừng kinh doanh";
+                if (ctsp.MaSpNavigation != null)
+                {
+                    ctsp.MaSpNavigation.TenSp = txtTen.Text.Trim();
+                    ctsp.MaSpNavigation.MaThuongHieu = Convert.ToInt32(cbTH.SelectedValue);
+                    ctsp.MaSpNavigation.MaNcc = Convert.ToInt32(cbNcc.SelectedValue);
+                    ctsp.MaSpNavigation.TrangThai = rbConHang.Checked ? "Còn hàng" : "Ngừng kinh doanh";
+                }
 
-                ctspBll.Update(timId);
+                ctspBll.Update(ctsp);
+
                 LoadDSSP();
                 Clear();
+                MessageBox.Show("Sửa thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                MessageBox.Show("Sửa thành công!");
+                ResetGiaoDienBanDau();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi: " + ex.Message);
+                var inner = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+                MessageBox.Show("Lỗi Database: " + inner, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
         private void findSp()
         {
             string keyword = txtTim.Text.Trim().ToLower();
@@ -301,7 +301,6 @@ namespace QuanLyGiay
                 x.MaSpNavigation.TrangThai
             }).ToList();
 
-            // Hiển thị lên DataGridView
             dtgThongTinSP.DataSource = ketQua;
         }
 
@@ -313,35 +312,23 @@ namespace QuanLyGiay
 
         private void QuanLySanPham_Load(object sender, EventArgs e)
         {
-            // 1. Tải dữ liệu ban đầu
             LoadKt(); LoadMs(); LoadTh(); LoadNcc(); LoadDSSP();
 
-            // 2. Lấy thông tin vai trò (Sử dụng cả MaVaiTro hoặc ChucVu tùy theo logic của bạn)
             int maVaiTro = Program.MaVaiTroDangNhap;
             string chucVu = Program.ChucVuDangNhap;
 
-            // 3. Thực hiện phân quyền cho NHÂN VIÊN BÁN HÀNG
-            // Giả sử mã vai trò của nhân viên bán hàng là 3 (hoặc kiểm tra theo tên chức vụ)
             if (maVaiTro != 1 && maVaiTro != 2)
             {
-                // Ẩn các nút thao tác dữ liệu
                 btnThem.Visible = false;
                 btnSua.Visible = false;
                 btnXoa.Visible = false;
                 btnLamMoi.Visible = true;
 
-                // --- PHẦN QUAN TRỌNG: ẨN TAB MÀU & KÍCH THƯỚC ---
-                // Giả sử TabControl của bạn tên là tabControl1 
-                // Và TabPage chứa Màu/Kích thước tên là tpMauKichThuoc (hoặc tabControl1.TabPages[1])
                 if (tabControl1.TabPages.Contains(tabThuocTinh))
                 {
                     tabControl1.TabPages.Remove(tabThuocTinh);
                 }
-
-                // Khóa các ô nhập liệu ở Tab Sản phẩm để chỉ cho phép XEM
                 ThietLapCheDoChinhSua(false);
-
-                // Chặn thêm các ComboBox nếu hàm ThietLapCheDoChinhSua chưa làm
                 txtTen.ReadOnly = true;
                 txtDonGia.ReadOnly = true;
                 txtSoLuong.ReadOnly = true;
@@ -356,7 +343,7 @@ namespace QuanLyGiay
             txtMa.ReadOnly = true;
             txtMa.Enabled = false;
 
-            ThietLapCheDoChinhSua(true); // mở khóa khi thêm
+            ThietLapCheDoChinhSua(true);
             btnHuyLuu.Visible = true;
             btnLuuAddSP.Visible = true;
 
@@ -367,21 +354,13 @@ namespace QuanLyGiay
 
             txtTen.Focus();
         }
-
-        // Giả sử hàm này lấy mã mới dựa trên số lượng sản phẩm hiện có hoặc số lớn nhất trong DB
         private string SinhMaTuDong()
         {
-            // 1. Kết nối DB và đếm số lượng sản phẩm (Ví dụ đơn giản)
-            // 2. Logic: "SP" + (Số lượng + 1)
-            // Ở đây mình ví dụ logic tạo mã theo thời gian để đảm bảo không trùng:
             return "SP" + DateTime.Now.ToString("yyyyMMddHHmmss");
-
-            // Hoặc nếu bạn muốn số thứ tự (SP001, SP002), bạn cần viết 1 câu truy vấn 
-            // "SELECT MAX(MaSP) FROM SanPham" rồi xử lý chuỗi.
         }
         private void btnSua_Click(object sender, EventArgs e)
         {
-            ThietLapCheDoChinhSua(true); // mở khóa khi sửa
+            ThietLapCheDoChinhSua(true);
             btnHuyLuu.Visible = true;
             btnLuuEditSP.Visible = true;
 
@@ -404,37 +383,19 @@ namespace QuanLyGiay
         }
         private void btnHuyLuu_Click(object sender, EventArgs e)
         {
-            txtTen.ReadOnly = true;
-            txtDonGia.ReadOnly = true;
-            txtSoLuong.ReadOnly = true;
-
-            btnHuyLuu.Visible = false;
-            btnLuuEditSP.Visible = false;
-            btnLuuAddSP.Visible = false;
-
-            btnThem.Visible = true;
-            btnSua.Visible = true;
-            btnXoa.Visible = true;
-            btnLamMoi.Visible = true;
-
-            allowCellClick = true;
-
-            // QUAN TRỌNG: khóa lại toàn bộ khi hủy
-            ThietLapCheDoChinhSua(false);
+            ResetGiaoDienBanDau();
+            Clear();
         }
-
         private bool allowCellClick = true;
 
         private void dtgThongTinSP_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            // 1. Kiểm tra điều kiện click hợp lệ
             if (!allowCellClick || e.RowIndex < 0) return;
 
             try
             {
                 DataGridViewRow row = dtgThongTinSP.Rows[e.RowIndex];
 
-                // 2. Đổ dữ liệu cơ bản lên các điều khiển
                 txtMa.Text = row.Cells["MaCtsp"].Value?.ToString();
                 txtTen.Text = row.Cells["TenSp"].Value?.ToString();
                 txtSoLuong.Text = row.Cells["SoLuong"].Value?.ToString();
@@ -444,12 +405,10 @@ namespace QuanLyGiay
                 cbNcc.Text = row.Cells["TenNcc"].Value?.ToString();
                 txtDonGia.Text = row.Cells["DonGiaNhap"].Value?.ToString();
 
-                // 3. Gán RadioButton theo trạng thái
                 string trangThai = row.Cells["TrangThai"].Value?.ToString();
                 rbConHang.Checked = (trangThai == "Còn hàng");
                 rbNgung.Checked = (trangThai == "Ngừng kinh doanh");
 
-                // 4. Luôn khóa các ô nhập liệu khi chỉ xem
                 ThietLapCheDoChinhSua(false);
             }
             catch (Exception ex)
@@ -458,9 +417,6 @@ namespace QuanLyGiay
                                 "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
-
-        // Hàm phụ trợ để khóa/mở các ô nhập liệu nhanh
         private void ThietLapCheDoChinhSua(bool allows)
         {
             // TextBox
@@ -468,13 +424,11 @@ namespace QuanLyGiay
             txtDonGia.ReadOnly = !allows;
             txtSoLuong.ReadOnly = !allows;
 
-            // ComboBox
             cbTH.Enabled = allows;
             cbMau.Enabled = allows;
             cbKichThuoc.Enabled = allows;
             cbNcc.Enabled = allows;
 
-            // RadioButton
             rbConHang.Enabled = allows;
             rbNgung.Enabled = allows;
         }
@@ -514,14 +468,6 @@ namespace QuanLyGiay
                 }).ToList();
             dgvMs.DataSource = dsMs;
         }
-
-
-        private void Clear2()
-        {
-            txbKt.Clear();
-            txbMs.Clear();
-            textBox1.Clear();
-        }
         private void AddKt()
         {
             try
@@ -556,8 +502,6 @@ namespace QuanLyGiay
                     MessageBox.Show("Vui lòng nhập tên màu sắc!");
                     return;
                 }
-
-                // Kiểm tra trùng tên (không phân biệt hoa thường)
                 if (msBll.Exists(x => x.TenMau.ToLower() == tenMoi.ToLower()))
                 {
                     MessageBox.Show("Tên màu này đã tồn tại!");
@@ -565,8 +509,8 @@ namespace QuanLyGiay
                 }
 
                 msBll.Add(new MauSac { TenMau = tenMoi });
-                LoadDsMs(); // Load lại Grid thuộc tính
-                LoadMs();   // Load lại ComboBox bên tab Sản phẩm
+                LoadDsMs();
+                LoadMs();
                 txbMs.Clear();
                 MessageBox.Show("Thêm màu sắc thành công!");
             }
@@ -602,29 +546,35 @@ namespace QuanLyGiay
             {
                 if (dgvMs.CurrentRow == null)
                 {
-                    MessageBox.Show("Vui lòng chọn dòng cần xóa!");
+                    MessageBox.Show("Vui lòng chọn màu cần xóa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
                 int ma = int.Parse(dgvMs.CurrentRow.Cells["MaMau"].Value.ToString());
-
-                // KIỂM TRA RÀNG BUỘC: Nếu có sản phẩm đang dùng màu này thì không cho xóa
-                if (ctspBll.Exists(x => x.MaMau == ma))
+                bool isUsed = ctspBll.Exists(x => x.MaMau == ma);
+                if (isUsed)
                 {
-                    MessageBox.Show("Không thể xóa! Màu này đang được sử dụng cho sản phẩm.", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Xóa màu sắc có thể ảnh hưởng đến sản phẩm liên quan hoặc không thể xóa do đang có sản phẩm sử dụng!",
+                                    "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
-                if (MessageBox.Show("Bạn có chắc muốn xóa màu này?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                DialogResult confirm = MessageBox.Show("Bạn có chắc chắn muốn xóa màu này không?",
+                                                       "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                if (confirm == DialogResult.Yes)
                 {
                     msBll.Delete(ma);
                     LoadDsMs();
                     LoadMs();
                     txbMs.Clear();
-                    MessageBox.Show("Xóa thành công!");
+                    MessageBox.Show("Xóa màu sắc thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
-            catch (Exception ex) { MessageBox.Show("Lỗi hệ thống: " + ex.Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi hệ thống: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
         private void editKt()
         {
@@ -643,7 +593,6 @@ namespace QuanLyGiay
 
                 ktBll.Update(timDuLieu);
                 LoadDsKt();
-                Clear2();
                 MessageBox.Show($"Sửa thành công!");
             }
             catch (Exception ex)
@@ -657,27 +606,37 @@ namespace QuanLyGiay
         {
             try
             {
-                if (dgvKt.RowCount == 0)
+                if (dgvKt.CurrentRow == null)
                 {
-                    MessageBox.Show($"Vui lòng chọn dòng cần xóa!");
+                    MessageBox.Show("Vui lòng chọn kích thước cần xóa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
+
                 int maKichThuoc = int.Parse(dgvKt.CurrentRow.Cells["MaKichThuoc"].Value.ToString());
-                var timMa = ktBll.GetById(maKichThuoc);
 
-                var confirm = MessageBox.Show("Bạn có chắc chắn muốn xóa?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                if (confirm == DialogResult.No) return;
+                bool isUsed = ctspBll.Exists(x => x.MaKichThuoc == maKichThuoc);
+                if (isUsed)
+                {
+                    MessageBox.Show("Xóa kích thước có thể ảnh hưởng đến sản phẩm liên quan hoặc không thể xóa do đang có sản phẩm sử dụng!",
+                                    "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                DialogResult confirm = MessageBox.Show("Bạn có chắc chắn muốn xóa kích thước này không?",
+                                                       "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
-                ktBll.Delete(maKichThuoc);
-                LoadDsKt();
-
-                MessageBox.Show($"Xóa thành công!");
+                if (confirm == DialogResult.Yes)
+                {
+                    ktBll.Delete(maKichThuoc);
+                    LoadDsKt();
+                    LoadKt();
+                    txbKt.Clear();
+                    MessageBox.Show("Xóa kích thước thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Lỗi xảy ra: " + ex.Message);
+                MessageBox.Show("Lỗi xảy ra: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
         }
         #endregion
 
@@ -698,9 +657,9 @@ namespace QuanLyGiay
 
         private void btnAddMs_Click(object sender, EventArgs e)
         {
-            AddMs();    // Gọi hàm thêm vào DB
-            LoadMs();   // PHẢI CÓ: Gọi lại hàm này để đổ dữ liệu mới từ DB lên ComboBox/Grid
-            LoadDSSP(); // (Nếu cần) Cập nhật lại bảng danh sách sản phẩm
+            AddMs();
+            LoadMs();
+            LoadDSSP();
         }
 
         private void btnEditMs_Click(object sender, EventArgs e)
@@ -715,12 +674,12 @@ namespace QuanLyGiay
 
         private void button2_Click(object sender, EventArgs e)
         {
-            Clear2();
+            txbMs.Clear();
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            Clear2();
+            txbKt.Clear();
         }
 
         private void dgvKt_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -730,22 +689,26 @@ namespace QuanLyGiay
 
         private void dgvKt_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && e.RowIndex < dgvKt.Rows.Count)
-            {
-                var val = dgvKt.Rows[e.RowIndex].Cells["TenKichThuoc"].Value;
-                txbKt.Text = val != null ? val.ToString() : "";
-            }
+            if (e.RowIndex < 0 || e.RowIndex >= dgvKt.Rows.Count) return;
+
+            var val = dgvKt.Rows[e.RowIndex].Cells["TenKichThuoc"].Value;
+            txbKt.Text = val != null ? val.ToString() : "";
         }
         private void dgvMs_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            var val = dgvMs.Rows[e.RowIndex].Cells["TenMau"].Value;
-            txbMs.Text = val != null ? val.ToString() : "";
+            if (e.RowIndex >= 0 && e.RowIndex < dgvMs.Rows.Count)
+            {
+                var val = dgvMs.Rows[e.RowIndex].Cells["TenMau"].Value;
+                txbMs.Text = val != null ? val.ToString() : "";
+            }
         }
-
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            var val = dataGridView1.Rows[e.RowIndex].Cells["TenThuongHieu"].Value;
-            textBox1.Text = val != null ? val.ToString() : "";
+            if (e.RowIndex >= 0 && e.RowIndex < dataGridView1.Rows.Count)
+            {
+                var val = dataGridView1.Rows[e.RowIndex].Cells["TenThuongHieu"].Value;
+                textBox1.Text = val != null ? val.ToString() : "";
+            }
         }
 
         private void label3_Click(object sender, EventArgs e)
@@ -782,12 +745,11 @@ namespace QuanLyGiay
         {
 
         }
-        // --- THÊM THƯƠNG HIỆU ---
         private void AddTH()
         {
             try
             {
-                string tenTH = textBox1.Text.Trim(); // textBox1 là ô nhập của Thương hiệu
+                string tenTH = textBox1.Text.Trim();
                 if (string.IsNullOrWhiteSpace(tenTH))
                 {
                     MessageBox.Show("Vui lòng nhập tên thương hiệu!");
@@ -801,14 +763,12 @@ namespace QuanLyGiay
                 }
 
                 thBll.Add(new ThuongHieu { TenThuongHieu = tenTH });
-                LoadTh(); // Hàm này của bạn đã bao gồm load cả Grid và ComboBox
+                LoadTh();
                 textBox1.Clear();
                 MessageBox.Show("Thêm thương hiệu thành công!");
             }
             catch (Exception ex) { MessageBox.Show("Lỗi: " + ex.Message); }
         }
-
-        // --- SỬA THƯƠNG HIỆU ---
         private void EditTH()
         {
             try
@@ -836,40 +796,45 @@ namespace QuanLyGiay
         {
             try
             {
-                if (dataGridView1.CurrentRow == null) return;
+                if (dataGridView1.CurrentRow == null)
+                {
+                    MessageBox.Show("Vui lòng chọn thương hiệu cần xóa!", "Thông báo");
+                    return;
+                }
 
-                // Lấy mã từ dòng đang chọn
                 int ma = int.Parse(dataGridView1.CurrentRow.Cells["MaThuongHieu"].Value.ToString());
-
-                // BƯỚC QUAN TRỌNG: Kiểm tra xem có sản phẩm nào đang dùng Thương hiệu này không
-                // Nếu bạn không check dòng này, SaveChanges() sẽ luôn báo lỗi như trong ảnh
                 bool isUsed = ctspBll.Exists(x => x.MaSpNavigation.MaThuongHieu == ma);
-
                 if (isUsed)
                 {
-                    MessageBox.Show("Không thể xóa! Thương hiệu này đang được dùng cho sản phẩm trong kho.");
-                    return; // Dừng lại luôn, không chạy xuống lệnh Delete
+                    MessageBox.Show("Không thể xóa! Thương hiệu này đang được sử dụng cho sản phẩm trong kho.",
+                                    "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
                 }
 
-                if (MessageBox.Show("Bạn có chắc muốn xóa không?", "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                var confirm = MessageBox.Show("Bạn có chắc chắn muốn xóa thương hiệu này?",
+                                              "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                if (confirm == DialogResult.Yes)
                 {
                     thBll.Delete(ma);
-                    LoadTh(); // Gọi hàm này để danh sách cập nhật ngay lập tức mà không cần log out
-                    MessageBox.Show("Xóa thành công!");
+                    LoadTh();
+                    textBox1.Clear();
+                    MessageBox.Show("Xóa thương hiệu thành công!");
                 }
             }
-            catch (Exception ex) { MessageBox.Show("Lỗi: " + ex.Message); }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi: " + ex.Message);
+            }
         }
-        private void button6_Click(object sender, EventArgs e)
+        private void btnAddTh_Click(object sender, EventArgs e)
         {
-            AddTH();      // Gọi hàm xử lý thêm
-            LoadDSSP();   // Cập nhật lại bảng danh sách sản phẩm (nếu có hiển thị cột Thương hiệu)
+            AddTH();
+            LoadDSSP();
         }
 
-        // Nút Sửa Thương hiệu (Button 5)
-        private void button5_Click(object sender, EventArgs e)
+        private void btnEditTh_Click(object sender, EventArgs e)
         {
-            // Xác nhận trước khi sửa
             var res = MessageBox.Show("Bạn có chắc chắn muốn sửa thương hiệu này?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (res == DialogResult.Yes)
             {
@@ -877,24 +842,32 @@ namespace QuanLyGiay
                 LoadDSSP();
             }
         }
-
-        // Nút Xóa Thương hiệu (Button 4)
-        private void button4_Click(object sender, EventArgs e)
+        private void btnDeleteTh_Click(object sender, EventArgs e)
         {
-            // Xác nhận trước khi xóa
-            var res = MessageBox.Show("Xóa thương hiệu có thể ảnh hưởng đến sản phẩm liên quan. Bạn vẫn muốn xóa?", "Cảnh báo", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-            if (res == DialogResult.Yes)
-            {
-                deleteTH();
-                LoadDSSP();
-            }
+            deleteTH();
+            LoadDSSP();
         }
-
-        // Nút Làm mới Thương hiệu (Button 3)
         private void button3_Click(object sender, EventArgs e)
         {
-            cbTH.SelectedIndex = -1;
-            cbTH.Text = "";
+            textBox1.Clear();
+        }
+        private void ResetGiaoDienBanDau()
+        {
+            txtTen.ReadOnly = true;
+            txtDonGia.ReadOnly = true;
+            txtSoLuong.ReadOnly = true;
+
+            btnHuyLuu.Visible = false;
+            btnLuuEditSP.Visible = false;
+            btnLuuAddSP.Visible = false;
+
+            btnThem.Visible = true;
+            btnSua.Visible = true;
+            btnXoa.Visible = true;
+            btnLamMoi.Visible = true;
+
+            allowCellClick = true;
+            ThietLapCheDoChinhSua(false);
         }
     }
 }

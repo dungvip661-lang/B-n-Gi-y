@@ -189,10 +189,10 @@
             // btnEmail
             // 
             btnEmail.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnEmail.Location = new Point(686, 81);
+            btnEmail.Location = new Point(683, 79);
             btnEmail.Margin = new Padding(3, 2, 3, 2);
             btnEmail.Name = "btnEmail";
-            btnEmail.Size = new Size(63, 37);
+            btnEmail.Size = new Size(63, 30);
             btnEmail.TabIndex = 26;
             btnEmail.Text = "Gửi";
             btnEmail.UseVisualStyleBackColor = true;
@@ -201,10 +201,10 @@
             // btnOTP
             // 
             btnOTP.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnOTP.Location = new Point(686, 122);
+            btnOTP.Location = new Point(685, 119);
             btnOTP.Margin = new Padding(3, 2, 3, 2);
             btnOTP.Name = "btnOTP";
-            btnOTP.Size = new Size(63, 37);
+            btnOTP.Size = new Size(63, 27);
             btnOTP.TabIndex = 27;
             btnOTP.Text = "OK";
             btnOTP.UseVisualStyleBackColor = true;

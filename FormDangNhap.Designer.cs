@@ -71,7 +71,7 @@
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 7;
             pictureBox1.TabStop = false;
-            pictureBox1.Click += pictureBox1_Click;
+            pictureBox1.Click += HinhAnhNhan;
             // 
             // label1
             // 
@@ -104,7 +104,7 @@
             txtPass.PasswordChar = '*';
             txtPass.Size = new Size(250, 24);
             txtPass.TabIndex = 3;
-            txtPass.TextChanged += txtPass_TextChanged;
+            txtPass.TextChanged += VanBanMatKhauThayDoi;
             // 
             // pictureBox2
             // 
@@ -161,7 +161,7 @@
             btnDangNhap.TabIndex = 4;
             btnDangNhap.Text = "Đăng nhập";
             btnDangNhap.UseVisualStyleBackColor = true;
-            btnDangNhap.Click += btnDangNhap_Click;
+            btnDangNhap.Click += NutDangNhapNhan;
             // 
             // btnThoat
             // 
@@ -174,7 +174,7 @@
             btnThoat.TabIndex = 3;
             btnThoat.Text = "Thoát";
             btnThoat.UseVisualStyleBackColor = true;
-            btnThoat.Click += btnThoat_Click;
+            btnThoat.Click += NutThoatNhan;
             // 
             // HienThiMk
             // 
@@ -187,7 +187,7 @@
             HienThiMk.TabIndex = 4;
             HienThiMk.Text = "Hiển thị mật khẩu";
             HienThiMk.UseVisualStyleBackColor = true;
-            HienThiMk.CheckedChanged += HienThiMk_CheckedChanged;
+            HienThiMk.CheckedChanged += HopChonHienThiMatKhauThayDoi;
             // 
             // lbQuenMatKhau
             // 
@@ -200,9 +200,9 @@
             lbQuenMatKhau.Size = new Size(111, 19);
             lbQuenMatKhau.TabIndex = 5;
             lbQuenMatKhau.Text = "Quên mật khẩu?";
-            lbQuenMatKhau.Click += lbQuenMatKhau_Click;
-            lbQuenMatKhau.MouseEnter += lbQuenMatKhau_MouseEnter;
-            lbQuenMatKhau.MouseLeave += lbQuenMatKhau_MouseLeave;
+            lbQuenMatKhau.Click += LabeledQuenMatKhauNhan;
+            lbQuenMatKhau.MouseEnter += LabeledQuenMatKhauDiChuotVao;
+            lbQuenMatKhau.MouseLeave += LabeledQuenMatKhauRoiChuotRa;
             // 
             // FormDangNhap
             // 
@@ -224,7 +224,7 @@
             Name = "FormDangNhap";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "FormDangNhap";
-            Load += FormDangNhap_Load;
+            Load += FormDangNhapTaiLai;
             panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panel2.ResumeLayout(false);

@@ -203,7 +203,7 @@ namespace QuanLyGiay.Migrations
                     NhanVienId = table.Column<int>(type: "int", nullable: false),
                     TenDangNhap = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     MatKhau = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    TrangThai = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false, defaultValue: "Hoạt động")
+                    TrangThai = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false, defaultValue: "Đang Hoạt động")
                 },
                 constraints: table =>
                 {
@@ -320,7 +320,7 @@ namespace QuanLyGiay.Migrations
             migrationBuilder.InsertData(
                 table: "TaiKhoanNhanVien",
                 columns: new[] { "Id", "MatKhau", "NhanVienId", "TenDangNhap", "TrangThai" },
-                values: new object[] { 1, "123", 1, "admin", "Đang Hoạt động" });
+                values: new object[] { 1, "123", 1, "admin", "Hoạt động" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_ChiTietPhieuNhap_MaCTSP",

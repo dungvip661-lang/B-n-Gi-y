@@ -45,7 +45,6 @@ public partial class QuanLyKhoHangGiayContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-
         => optionsBuilder.UseSqlServer("Server=DESKTOP-OIKIQ5D\\SQL2022;Database=QuanLyKhoHangGiay2;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -296,7 +295,8 @@ public partial class QuanLyKhoHangGiayContext : DbContext
 
             entity.Property(e => e.TenThuongHieu).HasMaxLength(100);
         });
-        // Seed đầy đủ 4 Chức vụ để khi chọn trên giao diện không bao giờ bị lỗi Foreign Key nữa
+
+        // Chỉ giữ lại Seed bảng ChucVu để tránh lỗi khóa ngoại khi chọn Combobox trên giao diện
         modelBuilder.Entity<ChucVu>().HasData(
             new ChucVu { MaChucVu = 1, TenChucVu = "Quản trị viên" },
             new ChucVu { MaChucVu = 2, TenChucVu = "Quản lý kho" },
@@ -304,27 +304,6 @@ public partial class QuanLyKhoHangGiayContext : DbContext
             new ChucVu { MaChucVu = 4, TenChucVu = "Nhân viên bán hàng" }
         );
 
-        modelBuilder.Entity<NhanVien>().HasData(
-            new NhanVien
-            {
-                Id = 1,
-                HoTen = "Admin Hệ Thống",
-                Email = "admin@fpt.edu.vn",
-                MaChucVu = 1,
-                SoDienThoai = "0123456789"
-            }
-        );
-
-        modelBuilder.Entity<TaiKhoanNhanVien>().HasData(
-            new TaiKhoanNhanVien
-            {
-                Id = 1,
-                TenDangNhap = "admin",
-                MatKhau = "123",
-                NhanVienId = 1,
-                TrangThai = "Hoạt động"
-            }
-        );
         OnModelCreatingPartial(modelBuilder);
     }
 

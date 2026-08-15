@@ -22,19 +22,12 @@ namespace QuanLyGiay.GUI
         {
             using (var db = new QuanLyKhoHangGiayContext())
             {
-                // Tổng phiếu xuất
                 int tongPhieuXuat = db.PhieuXuats.Count();
 
-                // Tổng phiếu nhập
                 int tongPhieuNhap = db.PhieuNhaps.Count();
-
-                // Tổng số lượng tồn kho (tổng tất cả số lượng còn trong ChiTietSanPham)
                 int tongSoLuongTonKho = db.ChiTietSanPhams.Sum(ct => ct.SoLuong);
 
-                // Tổng số khách hàng
                 int tongKhachHang = db.KhachHangs.Count();
-
-                // Gán vào các Label
                 lblTongPhieuXuat.Text = tongPhieuXuat.ToString();
                 lblTongPhieuNhap.Text = tongPhieuNhap.ToString();
                 lblTonKho.Text = tongSoLuongTonKho.ToString();
@@ -48,7 +41,7 @@ namespace QuanLyGiay.GUI
                 var tongDoanhThu = db.PhieuXuatChiTiets
                     .Sum(ct => ct.SoLuong * ct.GiaBan);
 
-                lblTongDoanhThu.Text = tongDoanhThu.ToString("N0") + " đ"; // Định dạng tiền VNĐ
+                lblTongDoanhThu.Text = tongDoanhThu.ToString("N0") + " đ"; 
             }
         }
         private List<NhanVienThongKeDTO> LayDanhSachThongKeNhanVien(DateTime tuNgay, DateTime denNgay, bool isGetAll = false)
@@ -61,10 +54,7 @@ namespace QuanLyGiay.GUI
                 var query = from nv in db.NhanViens
                             select new NhanVienThongKeDTO
                             {
-                                // Đổi tên hiển thị thành Họ Tên
                                 TenDangNhap = nv.HoTen,
-
-                                // Nếu isGetAll = true thì count hết, ngược lại thì lọc theo ngày
                                 SoDonTiepNhan = isGetAll
                                     ? nv.PhieuXuats.Count()
                                     : nv.PhieuXuats.Count(px => px.NgayXuat >= start && px.NgayXuat <= end),
@@ -88,7 +78,6 @@ namespace QuanLyGiay.GUI
 
             var displayData = data.Select(nv => new
             {
-                // Hiển thị SoDonTiepNhan khi lọc theo DonHang
                 GiaTri = loaiLoc == "DonHang" ? nv.SoDonTiepNhan.ToString() : nv.TongDoanhThu.ToString("N0") + " đ",
                 HoTen = nv.TenDangNhap,
                 ThoiGian = khoangThoiGian
@@ -108,7 +97,7 @@ namespace QuanLyGiay.GUI
             dgvNhanVien.DataSource = data.Select((nv, index) => new
             {
                 STT = index + 1,
-                HoTen = nv.TenDangNhap, // Hiển thị dưới tên HoTen
+                HoTen = nv.TenDangNhap, 
                 SoDonTiepNhan = nv.SoDonTiepNhan,
                 SoDonThanhToan = nv.SoDonThanhToan,
                 DoanhThu = nv.TongDoanhThu.ToString("N0") + " đ",
@@ -157,7 +146,6 @@ namespace QuanLyGiay.GUI
         };
                 DinhDangLuoiDoanhThu();
 
-                // Định dạng doanh thu
                 dgvDoanhThu.Columns["DoanhThu"].DefaultCellStyle.Format = "N0";
                 dgvDoanhThu.Columns["DoanhThu"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
             }
@@ -166,45 +154,35 @@ namespace QuanLyGiay.GUI
         private void DinhDangLuoiDoanhThu()
         {
             if (dgvDoanhThu.Columns.Count == 0) return;
-
-            // Cấu hình chung cho bảng
             dgvDoanhThu.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
-            dgvDoanhThu.AllowUserToAddRows = false; // Chặn dòng trống cuối bảng
-            dgvDoanhThu.ReadOnly = true;            // Chỉ cho xem, không cho sửa trực tiếp
-            dgvDoanhThu.RowHeadersVisible = false;  // Ẩn cột đầu dòng cho gọn
-
-            // 1. Cột Khoảng Thời Gian (Cho chiếm hết không gian còn lại)
+            dgvDoanhThu.AllowUserToAddRows = false; 
+            dgvDoanhThu.ReadOnly = true;            
+            dgvDoanhThu.RowHeadersVisible = false;  
             if (dgvDoanhThu.Columns.Contains("ThoiGian"))
             {
                 dgvDoanhThu.Columns["ThoiGian"].HeaderText = "Khoảng Thời Gian";
                 dgvDoanhThu.Columns["ThoiGian"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
                 dgvDoanhThu.Columns["ThoiGian"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
             }
-
-            // 2. Cột Số Khách Hàng
             if (dgvDoanhThu.Columns.Contains("SoKhachHang"))
             {
                 dgvDoanhThu.Columns["SoKhachHang"].HeaderText = "Số Khách";
                 dgvDoanhThu.Columns["SoKhachHang"].Width = 150;
                 dgvDoanhThu.Columns["SoKhachHang"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             }
-
-            // 3. Cột Số Đơn Hàng
             if (dgvDoanhThu.Columns.Contains("SoDonHang"))
             {
                 dgvDoanhThu.Columns["SoDonHang"].HeaderText = "Số Đơn";
                 dgvDoanhThu.Columns["SoDonHang"].Width = 150;
                 dgvDoanhThu.Columns["SoDonHang"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             }
-
-            // 4. Cột Doanh Thu (Quan trọng nhất)
             if (dgvDoanhThu.Columns.Contains("DoanhThu"))
             {
                 dgvDoanhThu.Columns["DoanhThu"].HeaderText = "Doanh Thu";
                 dgvDoanhThu.Columns["DoanhThu"].Width = 180;
-                dgvDoanhThu.Columns["DoanhThu"].DefaultCellStyle.Format = "N0"; // Định dạng 1.000.000
+                dgvDoanhThu.Columns["DoanhThu"].DefaultCellStyle.Format = "N0";
                 dgvDoanhThu.Columns["DoanhThu"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-                dgvDoanhThu.Columns["DoanhThu"].DefaultCellStyle.ForeColor = Color.DarkRed; // Làm nổi bật số tiền
+                dgvDoanhThu.Columns["DoanhThu"].DefaultCellStyle.ForeColor = Color.DarkRed; 
             }
         }
         private void ThongKe_Load(object sender, EventArgs e)
@@ -218,25 +196,19 @@ namespace QuanLyGiay.GUI
             cmbBoLocNhanVien.Items.Add("Nhân viên có doanh thu cao nhất");
             cmbBoLocNhanVien.SelectedIndex = 0;
 
-            // 1. Dữ liệu bảng nhỏ (dataGridView1): Vẫn lọc theo ngày
             var danhSachTheoNgay = LayDanhSachThongKeNhanVien(dtpTuNgay.Value, dtpDenNgay.Value, false);
             HienThiLenLuoiNhanVien(danhSachTheoNgay, "DonHang");
-
-            // 2. Dữ liệu bảng lớn (dgvNhanVien): Lấy TẤT CẢ (isGetAll = true)
             var danhSachTong = LayDanhSachThongKeNhanVien(dtpTuNgay.Value, dtpDenNgay.Value, true);
             HienThiDuLieu(danhSachTong);
         }
-
         private void label2_Click(object sender, EventArgs e)
         {
 
         }
-
         private void groupBox2_Enter(object sender, EventArgs e)
         {
 
         }
-
         private void groupBox3_Enter(object sender, EventArgs e)
         {
 
@@ -304,16 +276,14 @@ namespace QuanLyGiay.GUI
         };
                 DinhDangLuoiDoanhThu();
 
-                // 1. Cập nhật bảng tổng hợp lớn
                 var danhSachTong = LayDanhSachThongKeNhanVien(tuNgayDT, denNgayDT, true);
                 HienThiDuLieu(danhSachTong);
 
-                // 2. Cập nhật bảng nhỏ theo bộ lọc
                 var danhSachTheoNgay = LayDanhSachThongKeNhanVien(tuNgayDT, denNgayDT, false);
                 string loaiLoc = cmbBoLocNhanVien.SelectedIndex == 1 ? "DoanhThu" : "DonHang";
 
                 if (loaiLoc == "DonHang")
-                    danhSachTheoNgay = danhSachTheoNgay.OrderByDescending(x => x.SoDonTiepNhan).ToList(); // SỬA TẠI ĐÂY
+                    danhSachTheoNgay = danhSachTheoNgay.OrderByDescending(x => x.SoDonTiepNhan).ToList(); 
                 else
                     danhSachTheoNgay = danhSachTheoNgay.OrderByDescending(x => x.TongDoanhThu).ToList();
 
@@ -332,7 +302,7 @@ namespace QuanLyGiay.GUI
 
             if (luaChon == "Nhân viên có đơn nhiều nhất")
             {
-                var sorted = danhSach.OrderByDescending(x => x.SoDonTiepNhan).ToList(); // SỬA TẠI ĐÂY
+                var sorted = danhSach.OrderByDescending(x => x.SoDonTiepNhan).ToList(); 
                 HienThiLenLuoiNhanVien(sorted, "DonHang");
             }
             else if (luaChon == "Nhân viên có doanh thu cao nhất")
@@ -350,7 +320,6 @@ namespace QuanLyGiay.GUI
 
             if (luaChon == "Nhân viên có đơn nhiều nhất")
             {
-                // Sắp xếp theo TỔNG SỐ ĐƠN TIẾP NHẬN giảm dần
                 var sorted = danhSach.OrderByDescending(x => x.SoDonTiepNhan).ToList();
                 HienThiLenLuoiNhanVien(sorted, "DonHang");
             }
@@ -379,58 +348,5 @@ namespace QuanLyGiay.GUI
         {
 
         }
-        //private void ThucHienThongKeDoanhThuChung()
-        //{
-        //    DateOnly tuNgay = DateOnly.FromDateTime(dtpTuNgay.Value.Date);
-        //    DateOnly denNgay = DateOnly.FromDateTime(dtpDenNgay.Value.Date);
-
-        //    using (var db = new QuanLyKhoHangGiayContext())
-        //    {
-        //        var phieuXuatTrongKhoang = db.PhieuXuats
-        //            .Where(p => p.NgayXuat >= tuNgay && p.NgayXuat <= denNgay)
-        //            .ToList();
-
-        //        int soDonHang = phieuXuatTrongKhoang.Count;
-        //        int soKhachHang = phieuXuatTrongKhoang.Select(p => p.MaKh).Distinct().Count();
-
-        //        var chiTietPhieu = phieuXuatTrongKhoang
-        //            .SelectMany(p => db.PhieuXuatChiTiets.Where(ct => ct.MaPhieuXuat == p.MaPhieuXuat))
-        //            .ToList();
-
-        //        decimal doanhThu = chiTietPhieu.Sum(ct => ct.SoLuong * ct.GiaBan);
-
-        //        dgvDoanhThu.DataSource = new List<DoanhThuDTO>
-        //{
-        //    new DoanhThuDTO
-        //    {
-        //        ThoiGian = $"{tuNgay:dd/MM/yyyy} - {denNgay:dd/MM/yyyy}",
-        //        SoKhachHang = soKhachHang,
-        //        SoDonHang = soDonHang,
-        //        DoanhThu = doanhThu
-        //    }
-        //};
-        //        DinhDangLuoiDoanhThu();
-        //    }
-        //}
-        //private void ThucHienThongKeNhanVien()
-        //{
-        //    if (cmbBoLocNhanVien.SelectedItem == null) return;
-
-        //    // Lấy dữ liệu từ DB dựa trên ngày hiện tại trên giao diện
-        //    var danhSach = LayDanhSachThongKeNhanVien(dtpTuNgay.Value, dtpDenNgay.Value);
-        //    string luaChon = cmbBoLocNhanVien.SelectedItem.ToString();
-
-        //    // Sắp xếp dữ liệu từ LỚN đến BÉ theo yêu cầu của bạn
-        //    if (luaChon == "Nhân viên có đơn nhiều nhất")
-        //    {
-        //        var sorted = danhSach.OrderByDescending(x => x.SoDonTiepNhan).ToList();
-        //        HienThiThongKeNhanVien(sorted, "DonHang");
-        //    }
-        //    else if (luaChon == "Nhân viên có doanh thu cao nhất")
-        //    {
-        //        var sorted = danhSach.OrderByDescending(x => x.TongDoanhThu).ToList();
-        //        HienThiThongKeNhanVien(sorted, "DoanhThu");
-        //    }
-        //}
     }
 }

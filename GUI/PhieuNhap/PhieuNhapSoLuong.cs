@@ -18,10 +18,8 @@ namespace QuanLyGiay.GUI.Nhập_hàng
         public PhieuNhapSoLuong(int soLuongCu)
         {
             InitializeComponent();
-            ThemeHelper.Apply(this);
             txtSoLuong.Text = soLuongCu.ToString();
         }
-
         private void btnXacNhan_Click(object sender, EventArgs e)
         {
             string input = txtSoLuong.Text.Trim();
@@ -53,10 +51,8 @@ namespace QuanLyGiay.GUI.Nhập_hàng
                 txtSoLuong.Focus();
             }
         }
-
         private void PhieuNhapSoLuong_Load(object sender, EventArgs e)
         {
-
         }
     }
 }

@@ -36,13 +36,9 @@
             panel3 = new Panel();
             btnHuy = new Button();
             btnTao = new Button();
-            btnThanhToan = new Button();
+            btnXuatKho = new Button();
             panel2 = new Panel();
-            label3 = new Label();
-            txtTienkhach = new TextBox();
             lbNV = new Label();
-            lbTienthua = new Label();
-            label6 = new Label();
             lbTongtienhd = new Label();
             panel4 = new Panel();
             txtsdt = new TextBox();
@@ -90,7 +86,7 @@
             groupBox5.Size = new Size(441, 895);
             groupBox5.TabIndex = 5;
             groupBox5.TabStop = false;
-            groupBox5.Text = "Tạo hóa đơn";
+            groupBox5.Text = "Tạo phiếu xuất kho";
             // 
             // tabControl1
             // 
@@ -116,14 +112,14 @@
             tabHoaDon.Padding = new Padding(2);
             tabHoaDon.Size = new Size(429, 840);
             tabHoaDon.TabIndex = 0;
-            tabHoaDon.Text = "Hóa đơn";
+            tabHoaDon.Text = "Phiếu Xuất";
             tabHoaDon.UseVisualStyleBackColor = true;
             // 
             // panel3
             // 
             panel3.Controls.Add(btnHuy);
             panel3.Controls.Add(btnTao);
-            panel3.Controls.Add(btnThanhToan);
+            panel3.Controls.Add(btnXuatKho);
             panel3.Dock = DockStyle.Bottom;
             panel3.Location = new Point(2, 527);
             panel3.Margin = new Padding(2);
@@ -142,7 +138,7 @@
             btnHuy.Name = "btnHuy";
             btnHuy.Size = new Size(144, 60);
             btnHuy.TabIndex = 2;
-            btnHuy.Text = "Hủy hóa đơn";
+            btnHuy.Text = "Hủy phiếu";
             btnHuy.TextAlign = ContentAlignment.MiddleRight;
             btnHuy.UseVisualStyleBackColor = false;
             btnHuy.Click += btnHuy_Click;
@@ -158,33 +154,29 @@
             btnTao.Name = "btnTao";
             btnTao.Size = new Size(143, 60);
             btnTao.TabIndex = 1;
-            btnTao.Text = "Tạo hóa đơn";
+            btnTao.Text = "Tạo phiếu";
             btnTao.TextAlign = ContentAlignment.MiddleRight;
             btnTao.UseVisualStyleBackColor = false;
             btnTao.Click += btnTao_Click;
             // 
-            // btnThanhToan
+            // btnXuatKho
             // 
-            btnThanhToan.BackColor = Color.Gold;
-            btnThanhToan.Font = new Font("Segoe UI Semibold", 13.2F, FontStyle.Bold);
-            btnThanhToan.Image = Properties.Resources.icons8_money_601;
-            btnThanhToan.ImageAlign = ContentAlignment.MiddleLeft;
-            btnThanhToan.Location = new Point(35, 33);
-            btnThanhToan.Margin = new Padding(2);
-            btnThanhToan.Name = "btnThanhToan";
-            btnThanhToan.Size = new Size(359, 65);
-            btnThanhToan.TabIndex = 0;
-            btnThanhToan.Text = "Thanh toán ";
-            btnThanhToan.UseVisualStyleBackColor = false;
-            btnThanhToan.Click += btnThanhToan_Click;
+            btnXuatKho.BackColor = Color.Gold;
+            btnXuatKho.Font = new Font("Segoe UI Semibold", 13.2F, FontStyle.Bold);
+            btnXuatKho.Image = Properties.Resources.icons8_money_601;
+            btnXuatKho.ImageAlign = ContentAlignment.MiddleLeft;
+            btnXuatKho.Location = new Point(35, 33);
+            btnXuatKho.Margin = new Padding(2);
+            btnXuatKho.Name = "btnXuatKho";
+            btnXuatKho.Size = new Size(359, 65);
+            btnXuatKho.TabIndex = 0;
+            btnXuatKho.Text = "Xác nhận Xuất kho";
+            btnXuatKho.UseVisualStyleBackColor = false;
+            btnXuatKho.Click += btnXuatKho_Click;
             // 
             // panel2
             // 
-            panel2.Controls.Add(label3);
-            panel2.Controls.Add(txtTienkhach);
             panel2.Controls.Add(lbNV);
-            panel2.Controls.Add(lbTienthua);
-            panel2.Controls.Add(label6);
             panel2.Controls.Add(lbTongtienhd);
             panel2.Dock = DockStyle.Fill;
             panel2.Location = new Point(2, 172);
@@ -192,27 +184,6 @@
             panel2.Name = "panel2";
             panel2.Size = new Size(425, 666);
             panel2.TabIndex = 10;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(403, 144);
-            label3.Margin = new Padding(2, 0, 2, 0);
-            label3.Name = "label3";
-            label3.Size = new Size(14, 15);
-            label3.TabIndex = 8;
-            label3.Text = "đ";
-            // 
-            // txtTienkhach
-            // 
-            txtTienkhach.BorderStyle = BorderStyle.FixedSingle;
-            txtTienkhach.Location = new Point(247, 137);
-            txtTienkhach.Margin = new Padding(2);
-            txtTienkhach.Name = "txtTienkhach";
-            txtTienkhach.Size = new Size(152, 23);
-            txtTienkhach.TabIndex = 7;
-            txtTienkhach.TextAlign = HorizontalAlignment.Right;
-            txtTienkhach.TextChanged += txtTienkhach_TextChanged;
             // 
             // lbNV
             // 
@@ -224,28 +195,6 @@
             lbNV.Size = new Size(80, 19);
             lbNV.TabIndex = 6;
             lbNV.Text = "Nhân viên: ";
-            // 
-            // lbTienthua
-            // 
-            lbTienthua.AutoSize = true;
-            lbTienthua.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold);
-            lbTienthua.Location = new Point(55, 187);
-            lbTienthua.Margin = new Padding(2, 0, 2, 0);
-            lbTienthua.Name = "lbTienthua";
-            lbTienthua.Size = new Size(72, 19);
-            lbTienthua.TabIndex = 4;
-            lbTienthua.Text = "Tiền thừa:";
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold);
-            label6.Location = new Point(55, 141);
-            label6.Margin = new Padding(2, 0, 2, 0);
-            label6.Name = "label6";
-            label6.Size = new Size(109, 19);
-            label6.TabIndex = 3;
-            label6.Text = "Tiền khách đưa:";
             // 
             // lbTongtienhd
             // 
@@ -373,10 +322,10 @@
             // 
             textBox1.Anchor = AnchorStyles.Top;
             textBox1.BorderStyle = BorderStyle.FixedSingle;
-            textBox1.Location = new Point(175, 399);
+            textBox1.Location = new Point(244, 397);
             textBox1.Margin = new Padding(2);
             textBox1.Name = "textBox1";
-            textBox1.RightToLeft = RightToLeft.No;
+            textBox1.PlaceholderText = "Tìm kiếm sản phẩm theo tên";
             textBox1.Size = new Size(319, 26);
             textBox1.TabIndex = 31;
             textBox1.TextChanged += textBox1_TextChanged;
@@ -473,7 +422,7 @@
             groupBox1.Size = new Size(954, 223);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
-            groupBox1.Text = "Danh sách hóa đơn";
+            groupBox1.Text = "Danh sách phiếu xuất";
             // 
             // dtgDanhSachHD
             // 
@@ -509,7 +458,7 @@
             Controls.Add(groupBox5);
             Margin = new Padding(2);
             Name = "PhieuXuatF";
-            Text = "HoaDon";
+            Text = "PhieuXuat";
             Load += HoaDon_Load;
             groupBox5.ResumeLayout(false);
             tabControl1.ResumeLayout(false);
@@ -552,13 +501,9 @@
         private Panel panel3;
         private Button btnHuy;
         private Button btnTao;
-        private Button btnThanhToan;
+        private Button btnXuatKho;
         private Panel panel2;
-        private Label label3;
-        private TextBox txtTienkhach;
         private Label lbNV;
-        private Label lbTienthua;
-        private Label label6;
         private Label lbTongtienhd;
         private Panel panel4;
         private TextBox txtsdt;

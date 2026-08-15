@@ -12,7 +12,7 @@ using QuanLyGiay.Models;
 namespace QuanLyGiay.Migrations
 {
     [DbContext(typeof(QuanLyKhoHangGiayContext))]
-    [Migration("20260802143708_1")]
+    [Migration("20260809144832_1")]
     partial class _1
     {
         /// <inheritdoc />
@@ -482,7 +482,7 @@ namespace QuanLyGiay.Migrations
                         .ValueGeneratedOnAdd()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)")
-                        .HasDefaultValue("Hoạt động");
+                        .HasDefaultValue("Đang Hoạt động");
 
                     b.HasKey("Id")
                         .HasName("PK__TaiKhoan__3214EC07A1B421AE");
