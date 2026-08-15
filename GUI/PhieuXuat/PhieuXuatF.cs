@@ -5,8 +5,6 @@ using System.Windows.Forms;
 using QuanLyGiay.BLL;
 using QuanLyGiay.GUI.Hóa_đơn;
 using QuanLyGiay.Models;
-using iTextSharp.text;
-using iTextSharp.text.pdf;
 
 namespace QuanLyGiay.GUI
 {
@@ -176,13 +174,11 @@ namespace QuanLyGiay.GUI
             {
                 btnXoa.Enabled = false; 
                 btnSua.Enabled = false;
-                txtTienkhach.ReadOnly = true; 
             }
             else
             {
                 btnXoa.Enabled = true; 
-                btnSua.Enabled = true; 
-                txtTienkhach.ReadOnly = false; 
+                btnSua.Enabled = true;  
 
             }
         }
@@ -397,70 +393,16 @@ namespace QuanLyGiay.GUI
             txtTen.Text = khachHang.Ten;
             txtsdt.Text = khachHang.Sdt;
         }
-
-
-        private void ResetForm_XuatHang()
+        private void ResetForm()
         {
             txtsdt.Clear();
-
             txtTen.Clear();
-
-            txtTienkhach.Clear();
-            txtsdt.Clear();
-            txtTen.Clear();
-
             lbNV.Text = "Nhân viên: ";
-            lbTongtienhd.Text = "Tổng tiền: 0";
-
+            lbTongtienhd.Text = "Tổng tiền: 0 VNĐ";
             dtgGioHang.DataSource = null;
             LoadSanPham();
             LoadPhieuXuat();
         }
-        bool isTyping = false;
-
-        private void txtTienkhach_TextChanged(object sender, EventArgs e)
-        {
-
-
-            var px = dtgDanhSachHD.CurrentRow?.Cells["MaPX"].Value;
-            if (px == null)
-            {
-
-                txtTienkhach.Clear(); 
-                return;
-            }
-
-
-            if (isTyping) return;
-
-            isTyping = true;
-
-            TextBox txt = sender as TextBox;
-            string text = txt.Text;
-            string clean = new string(text.Where(char.IsDigit).ToArray());
-
-            if (decimal.TryParse(clean, out decimal value))
-            {
-                txt.Text = string.Format(CultureInfo.GetCultureInfo("en-US"), "{0:N0}", value);
-                txt.SelectionStart = txt.Text.Length; 
-                var tongTien = TinhTongTien(); 
-                var tienKhach = value;
-                var tienThua = tienKhach - tongTien;
-
-                if (tienThua >= 0)
-                    lbTienthua.Text = "Tiền thừa: " + tienThua.ToString("C0", CultureInfo.GetCultureInfo("vi-VN"));
-
-                else
-                    lbTienthua.Text = "Chưa đủ tiền!";
-            }
-            else
-            {
-                lbTienthua.Text = "Tiền thừa: 0 đ";
-            }
-
-            isTyping = false;
-        }
-
         private void btnHuy_Click(object sender, EventArgs e)
         {
             var pxXoa = dtgDanhSachHD.CurrentRow?.Cells["MaPX"].Value;
@@ -490,8 +432,8 @@ namespace QuanLyGiay.GUI
             px.TrangThaiThanhToan = "Đã hủy"; 
 
             _phieuXuatBLL.Update(px); 
-            LoadPhieuXuat(); 
-            ResetForm_XuatHang(); 
+            LoadPhieuXuat();
+            ResetForm();
         }
 
         private void btnSua_Click(object sender, EventArgs e)
@@ -539,193 +481,32 @@ namespace QuanLyGiay.GUI
 
         }
 
-        private void btnThanhToan_Click(object sender, EventArgs e)
+        private void btnXuatKho_Click(object sender, EventArgs e)
         {
             var px = dtgDanhSachHD.CurrentRow?.Cells["MaPX"].Value;
             if (px == null)
             {
-                MessageBox.Show("Vui lòng chọn phiếu xuất để thanh toán", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Vui lòng chọn phiếu xuất để hoàn tất!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             var phieuXuat = _phieuXuatBLL.GetById((int)px);
             var list = _ctPhieuXuatBLL.GetAll().Where(x => x.MaPhieuXuat == (int)px).ToList();
-            if (list.Count() == 0)
+
+            if (list.Count == 0)
             {
-                MessageBox.Show("Giỏ hàng không có sản phẩm nào để thanh toán", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Phiếu xuất chưa có sản phẩm nào!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            decimal tienKhach = 0;
-            string raw = txtTienkhach.Text.Trim()
-                .Replace(".", "")
-                .Replace(",", "")
-                .Replace("đ", "")
-                .Replace("VNĐ", "")
-                .Trim();
-
-            if (!decimal.TryParse(raw, out tienKhach))
-            {
-                MessageBox.Show("Xin vui lòng nhập số tiền hợp lệ", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            var tongTien = TinhTongTien();
-            if (tienKhach < tongTien)
-            {
-                MessageBox.Show("Số tiền khách đưa không đủ để thanh toán", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (phieuXuat == null)
-            {
-                MessageBox.Show("Phiếu xuất không tồn tại", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            phieuXuat.TrangThaiThanhToan = "Đã thanh toán";
+            // Cập nhật trạng thái phiếu là Đã xuất kho (chuyển thông tin cho bên Hóa đơn/Kế toán xử lý tiếp)
+            phieuXuat.TrangThaiThanhToan = "Đã xuất kho";
             _phieuXuatBLL.Update(phieuXuat);
 
-            if (MessageBox.Show("Bạn có muốn in hóa đơn không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-            {
-                string folderPath = Path.Combine(Application.StartupPath, @"..\..\..\GUI\PhieuXuat\HoaDon");
-                folderPath = Path.GetFullPath(folderPath);
+            MessageBox.Show("Xuất kho thành công! Thông tin đã chuyển sang bộ phận hóa đơn.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                if (!Directory.Exists(folderPath))
-                {
-                    Directory.CreateDirectory(folderPath);
-                }
-
-                string filePath = Path.Combine(folderPath, $"HoaDon_{phieuXuat.MaPhieuXuat}.pdf");
-
-                XuatHoaDonPDF(
-                    filePath,
-                    phieuXuat.MaPhieuXuat.ToString(),
-                    phieuXuat.MaKhNavigation.Ten,
-                    DateTime.Now, 
-                    tongTien,
-                    tienKhach,
-                    list
-                );
-                try
-                {
-                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
-                    {
-                        FileName = filePath,
-                        UseShellExecute = true
-                    });
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Không thể tự động mở hóa đơn: " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
-            }
-
-            MessageBox.Show("Thanh toán thành công", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            ResetForm_XuatHang();
             LoadPhieuXuat();
-        }
-        public static void XuatHoaDonPDF(string filePath, string maHoaDon, string tenKhach, DateTime ngayLap, decimal tongTien, decimal tienKhach, List<PhieuXuatChiTiet> chiTiet)
-        {
-            Document document = new Document(PageSize.A4, 36, 36, 36, 36);
-            try
-            {
-                PdfWriter.GetInstance(document, new FileStream(filePath, FileMode.Create));
-                document.Open();
-
-                string fontPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Fonts), "arialuni.ttf");
-                if (!File.Exists(fontPath))
-                {
-                    fontPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Fonts), "times.ttf");
-                }
-                BaseFont baseFont = BaseFont.CreateFont(fontPath, BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
-
-                iTextSharp.text.Font titleFont = new iTextSharp.text.Font(baseFont, 22, iTextSharp.text.Font.BOLD);
-                iTextSharp.text.Font normalFont = new iTextSharp.text.Font(baseFont, 13, iTextSharp.text.Font.NORMAL);
-                iTextSharp.text.Font tableHeaderFont = new iTextSharp.text.Font(baseFont, 12, iTextSharp.text.Font.BOLD);
-                iTextSharp.text.Font summaryFont = new iTextSharp.text.Font(baseFont, 18, iTextSharp.text.Font.BOLD);
-                Paragraph title = new Paragraph("HÓA ĐƠN BÁN HÀNG\n\n", titleFont);
-                title.Alignment = Element.ALIGN_CENTER;
-                document.Add(title);
-                Paragraph info = new Paragraph();
-                info.Add(new Chunk($"Mã hóa đơn: {maHoaDon}\n", normalFont));
-                info.Add(new Chunk($"Khách hàng: {tenKhach}\n", normalFont));
-                info.Add(new Chunk($"Ngày lập: {ngayLap:dd/MM/yyyy HH:mm:ss}\n\n", normalFont)); 
-                document.Add(info);
-
-                PdfPTable table = new PdfPTable(5);
-                table.WidthPercentage = 100;
-                table.SetWidths(new float[] { 10f, 45f, 15f, 15f, 15f });
-
-                string[] headers = { "STT", "Tên sản phẩm", "Số lượng", "Đơn giá", "Thành tiền" };
-                for (int i = 0; i < headers.Length; i++)
-                {
-                    PdfPCell cell = new PdfPCell(new Phrase(headers[i], tableHeaderFont));
-                    cell.HorizontalAlignment = Element.ALIGN_CENTER;
-                    cell.Padding = 5;
-                    table.AddCell(cell);
-                }
-
-                int count = 1;
-                foreach (var item in chiTiet)
-                {
-                    PdfPCell cellStt = new PdfPCell(new Phrase((count++).ToString(), normalFont));
-                    cellStt.HorizontalAlignment = Element.ALIGN_CENTER;
-                    cellStt.Padding = 5;
-                    table.AddCell(cellStt);
-
-                    string tenSp = item.MaCtspNavigation?.MaSpNavigation?.TenSp ?? "";
-                    PdfPCell cellTenSp = new PdfPCell(new Phrase(tenSp, normalFont));
-                    cellTenSp.HorizontalAlignment = Element.ALIGN_LEFT;
-                    cellTenSp.Padding = 5;
-                    table.AddCell(cellTenSp);
-
-                    PdfPCell cellSoLuong = new PdfPCell(new Phrase(item.SoLuong.ToString(), normalFont));
-                    cellSoLuong.HorizontalAlignment = Element.ALIGN_RIGHT;
-                    cellSoLuong.Padding = 5;
-                    table.AddCell(cellSoLuong);
-
-                    PdfPCell cellGiaBan = new PdfPCell(new Phrase(item.GiaBan.ToString("N0"), normalFont));
-                    cellGiaBan.HorizontalAlignment = Element.ALIGN_RIGHT;
-                    cellGiaBan.Padding = 5;
-                    table.AddCell(cellGiaBan);
-
-                    PdfPCell cellThanhTien = new PdfPCell(new Phrase((item.SoLuong * item.GiaBan).ToString("N0"), normalFont));
-                    cellThanhTien.HorizontalAlignment = Element.ALIGN_RIGHT;
-                    cellThanhTien.Padding = 5;
-                    table.AddCell(cellThanhTien);
-                }
-
-                document.Add(table);
-                document.Add(new Paragraph("\n\n"));
-
-                Paragraph pTongCong = new Paragraph($"Tổng cộng: {tongTien:N0} VND", summaryFont);
-                pTongCong.Alignment = Element.ALIGN_RIGHT;
-                document.Add(pTongCong);
-
-                document.Add(new Paragraph("\n"));
-                Paragraph pTienKhach = new Paragraph($"Tiền khách trả: {tienKhach:N0} VND", summaryFont);
-                pTienKhach.Alignment = Element.ALIGN_RIGHT;
-                document.Add(pTienKhach);
-
-                document.Add(new Paragraph("\n"));
-                Paragraph pTienThua = new Paragraph($"Tiền trả lại: {tienKhach - tongTien:N0} VND", summaryFont);
-                pTienThua.Alignment = Element.ALIGN_RIGHT;
-                document.Add(pTienThua);
-
-                document.Add(new Paragraph("\n\n\n"));
-                Paragraph pCamOn = new Paragraph("Cảm ơn quý khách!", normalFont);
-                pCamOn.Alignment = Element.ALIGN_LEFT;
-                document.Add(pCamOn);
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Lỗi khi xuất PDF: " + ex.Message);
-            }
-            finally
-            {
-                document.Close();
-            }
+            ResetForm();
         }
 
         private void dtgGioHang_CellContentClick(object sender, DataGridViewCellEventArgs e)
