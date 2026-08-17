@@ -124,7 +124,7 @@ namespace QuanLyGiay.GUI
                 MessageBox.Show("Mật khẩu mới phải có ít nhất 6 ký tự.", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if(txtMkmoi.Text != txtMkxacNhan.Text)
+            if (txtMkmoi.Text != txtMkxacNhan.Text)
             {
                 MessageBox.Show("Mật khẩu xác nhận không khớp. Vui lòng nhập lại.", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -143,5 +143,9 @@ namespace QuanLyGiay.GUI
             }
         }
 
+        private void QuenMatKhauF_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

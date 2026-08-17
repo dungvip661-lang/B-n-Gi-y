@@ -200,7 +200,7 @@
             lbQuenMatKhau.Size = new Size(111, 19);
             lbQuenMatKhau.TabIndex = 5;
             lbQuenMatKhau.Text = "Quên mật khẩu?";
-            lbQuenMatKhau.Click += LabeledQuenMatKhauNhan;
+            lbQuenMatKhau.Click += lblQuenMatKhau_Click;
             lbQuenMatKhau.MouseEnter += LabeledQuenMatKhauDiChuotVao;
             lbQuenMatKhau.MouseLeave += LabeledQuenMatKhauRoiChuotRa;
             // 

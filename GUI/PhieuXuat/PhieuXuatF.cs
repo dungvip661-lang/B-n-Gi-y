@@ -1,11 +1,15 @@
-using System.Data;
-using QuanLyGiay.Helpers;
-using System.Globalization;
-using System.Windows.Forms;
+using iTextSharp.text;
+using iTextSharp.text.pdf;
 using QuanLyGiay.BLL;
 using QuanLyGiay.GUI.Hóa_đơn;
+using QuanLyGiay.Helpers;
 using QuanLyGiay.Models;
-
+using QuestPDF.Fluent;
+using QuestPDF.Helpers;
+using System.Data;
+using iTextSharp.text;
+using iTextSharp.text.pdf;
+using System.IO;
 namespace QuanLyGiay.GUI
 {
     public partial class PhieuXuatF : Form
@@ -303,10 +307,10 @@ namespace QuanLyGiay.GUI
 
         private void btnThem_Click(object sender, EventArgs e)
         {
-            if (dtgDanhSachHD.Rows.Count < 0)
+            if (dtgDanhSachHD.Rows.Count <= 0 || dtgDanhSachHD.CurrentRow == null)
             {
-                MessageBox.Show("Vui lòng tạo phiếu xuất trước khi thêm sản phẩm", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return; 
+                MessageBox.Show("Vui lòng tạo hoặc chọn phiếu xuất trước khi thêm sản phẩm", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
             }
             var sp = dtgDanhSachSP.CurrentRow.Cells["MaSP"].Value;
             var px = dtgDanhSachHD.CurrentRow.Cells["MaPX"].Value;
@@ -356,18 +360,13 @@ namespace QuanLyGiay.GUI
             if (kh == null)
             {
                 MessageBox.Show("Vui lòng chọn khách hàng trước khi tạo phiếu xuất", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return; 
+                return;
             }
             var nhanVien = _nhanVien;
             if (nhanVien == null)
             {
                 MessageBox.Show("Vui lòng đăng nhập trước khi tạo phiếu xuất", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return; 
-            }
-            if (kh == null)
-            {
-                MessageBox.Show("Vui lòng chọn khách hàng trước khi tạo phiếu xuất", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return; 
+                return;
             }
             var phieuXuat = new PhieuXuat()
             {
@@ -491,7 +490,11 @@ namespace QuanLyGiay.GUI
             }
 
             var phieuXuat = _phieuXuatBLL.GetById((int)px);
-            var list = _ctPhieuXuatBLL.GetAll().Where(x => x.MaPhieuXuat == (int)px).ToList();
+            var list = _ctPhieuXuatBLL.GetAll(
+                x => x.MaCtspNavigation.MaSpNavigation,
+                x => x.MaCtspNavigation.MaMauNavigation,
+                x => x.MaCtspNavigation.MaKichThuocNavigation
+            ).Where(x => x.MaPhieuXuat == (int)px).ToList();
 
             if (list.Count == 0)
             {
@@ -499,16 +502,135 @@ namespace QuanLyGiay.GUI
                 return;
             }
 
-            // Cập nhật trạng thái phiếu là Đã xuất kho (chuyển thông tin cho bên Hóa đơn/Kế toán xử lý tiếp)
             phieuXuat.TrangThaiThanhToan = "Đã xuất kho";
             _phieuXuatBLL.Update(phieuXuat);
 
-            MessageBox.Show("Xuất kho thành công! Thông tin đã chuyển sang bộ phận hóa đơn.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            try
+            {
+                decimal tongTien = TinhTongTien();
+                string tenKhach = phieuXuat.MaKhNavigation?.Ten ?? "Khách lẻ";
+                DateTime ngayLap = phieuXuat.NgayXuat.ToDateTime(TimeOnly.MinValue);
+
+                // Truyền đủ 5 tham số: (maHoaDon, tenKhach, ngayLap, tongTien, listChiTiet)
+                XuatHoaDonPDF(phieuXuat.MaPhieuXuat.ToString(), tenKhach, ngayLap, tongTien, list);
+
+                MessageBox.Show("Xuất kho và tạo hóa đơn PDF thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi tạo PDF: " + ex.Message, "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
 
             LoadPhieuXuat();
             ResetForm();
         }
+        public static void XuatHoaDonPDF(string maHoaDon, string tenKhach, DateTime ngayLap, decimal tongTien, List<PhieuXuatChiTiet> chiTiet)
+        {
+            string folderPath = Path.Combine(Application.StartupPath, "HoaDon");
+            if (!Directory.Exists(folderPath))
+            {
+                Directory.CreateDirectory(folderPath);
+            }
 
+            string filePath = Path.Combine(folderPath, $"HoaDon_{maHoaDon}.pdf");
+
+            // Chỉ định rõ iTextSharp.text.Document và iTextSharp.text.PageSize
+            iTextSharp.text.Document document = new iTextSharp.text.Document(iTextSharp.text.PageSize.A4, 25, 25, 30, 30);
+            try
+            {
+                PdfWriter.GetInstance(document, new FileStream(filePath, FileMode.Create));
+                document.Open();
+
+                string fontPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Fonts), "arialuni.ttf");
+                if (!File.Exists(fontPath))
+                {
+                    fontPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Fonts), "times.ttf");
+                }
+                BaseFont baseFont = BaseFont.CreateFont(fontPath, BaseFont.IDENTITY_H, BaseFont.NOT_EMBEDDED);
+
+                iTextSharp.text.Font titleFont = new iTextSharp.text.Font(baseFont, 18, iTextSharp.text.Font.BOLD);
+                iTextSharp.text.Font normalFont = new iTextSharp.text.Font(baseFont, 12);
+                iTextSharp.text.Font boldFont = new iTextSharp.text.Font(baseFont, 12, iTextSharp.text.Font.BOLD);
+
+                Paragraph title = new Paragraph("HÓA ĐƠN BÁN HÀNG\n\n", titleFont);
+                title.Alignment = Element.ALIGN_CENTER;
+                document.Add(title);
+
+                document.Add(new Paragraph($"Mã hóa đơn: {maHoaDon}", normalFont));
+                document.Add(new Paragraph($"Khách hàng: {tenKhach}", normalFont));
+                document.Add(new Paragraph($"Ngày lập: {ngayLap:dd/MM/yyyy}", normalFont));
+                document.Add(new Paragraph("\n"));
+
+                PdfPTable table = new PdfPTable(5);
+                table.WidthPercentage = 100;
+                table.SetWidths(new float[] { 10f, 40f, 20f, 20f, 20f });
+
+                PdfPCell cellSTT = new PdfPCell(new Phrase("STT", boldFont));
+                cellSTT.HorizontalAlignment = Element.ALIGN_CENTER;
+                table.AddCell(cellSTT);
+
+                PdfPCell cellTensp = new PdfPCell(new Phrase("Tên sản phẩm", boldFont));
+                cellTensp.HorizontalAlignment = Element.ALIGN_CENTER;
+                table.AddCell(cellTensp);
+
+                PdfPCell cellSl = new PdfPCell(new Phrase("Số lượng", boldFont));
+                cellSl.HorizontalAlignment = Element.ALIGN_CENTER;
+                table.AddCell(cellSl);
+
+                PdfPCell celldonGia = new PdfPCell(new Phrase("Đơn giá", boldFont));
+                celldonGia.HorizontalAlignment = Element.ALIGN_CENTER;
+                table.AddCell(celldonGia);
+
+                PdfPCell cellTongtien = new PdfPCell(new Phrase("Thành tiền", boldFont));
+                cellTongtien.HorizontalAlignment = Element.ALIGN_CENTER;
+                table.AddCell(cellTongtien);
+
+                int count = 1;
+                foreach (var item in chiTiet)
+                {
+                    PdfPCell cellStt = new PdfPCell(new Phrase((count++).ToString(), normalFont));
+                    cellStt.HorizontalAlignment = Element.ALIGN_CENTER;
+                    table.AddCell(cellStt);
+
+                    table.AddCell(new Phrase(item.MaCtspNavigation?.MaSpNavigation?.TenSp ?? "", normalFont));
+
+                    PdfPCell cellSoLuong = new PdfPCell(new Phrase(item.SoLuong.ToString(), normalFont));
+                    cellSoLuong.HorizontalAlignment = Element.ALIGN_RIGHT;
+                    table.AddCell(cellSoLuong);
+
+                    PdfPCell cellGiaBan = new PdfPCell(new Phrase(item.GiaBan.ToString("N0"), normalFont));
+                    cellGiaBan.HorizontalAlignment = Element.ALIGN_RIGHT;
+                    table.AddCell(cellGiaBan);
+
+                    PdfPCell cellThanhTien = new PdfPCell(new Phrase((item.SoLuong * item.GiaBan).ToString("N0"), normalFont));
+                    cellThanhTien.HorizontalAlignment = Element.ALIGN_RIGHT;
+                    table.AddCell(cellThanhTien);
+                }
+
+                document.Add(table);
+
+                document.Add(new Paragraph("\n"));
+                Paragraph total = new Paragraph($"Tổng cộng: {tongTien:N0} VND", titleFont);
+                total.Alignment = Element.ALIGN_RIGHT;
+                document.Add(total);
+
+                document.Add(new Paragraph("\nCảm ơn quý khách!", normalFont));
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Lỗi khi xuất PDF: " + ex.Message);
+            }
+            finally
+            {
+                document.Close();
+            }
+
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(filePath) { UseShellExecute = true });
+            }
+            catch { }
+        }
         private void dtgGioHang_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
         }

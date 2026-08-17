@@ -238,7 +238,6 @@
                             return;
                         }
 
-                        // Kiểm tra xem nhân viên này đã có tài khoản hay chưa
                         bool hasAccount = tkBll.Exists(x => x.NhanVienId == ma);
                         if (hasAccount)
                         {

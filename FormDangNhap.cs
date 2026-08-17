@@ -111,7 +111,7 @@ namespace QuanLyGiay
             txtPass.PasswordChar = HienThiMk.Checked ? '\0' : '*';
         }
 
-        private void LabeledQuenMatKhauNhan(object sender, EventArgs e)
+        private void lblQuenMatKhau_Click(object sender, EventArgs e)
         {
             QuenMatKhauF quenmatkhauf = new QuenMatKhauF();
             this.Hide();

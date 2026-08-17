@@ -103,7 +103,6 @@ namespace QuanLyGiay.GUI
                 DoanhThu = nv.TongDoanhThu.ToString("N0") + " đ",
             }).ToList();
 
-            // Đặt Header Text cho bảng chính
             dgvNhanVien.Columns["HoTen"].HeaderText = "Họ Tên Nhân Viên";
             dgvNhanVien.Columns["SoDonTiepNhan"].HeaderText = "Số Đơn Tiếp Nhận";
             dgvNhanVien.Columns["SoDonThanhToan"].HeaderText = "Số Đơn Thanh Toán";
